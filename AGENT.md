@@ -79,6 +79,10 @@ To maintain code hygiene, cross-platform stability, and architectural rigor acro
 | Skill | Primary Scope & Enforced Directives | In-Repo Path |
 | :--- | :--- | :--- |
 | **`github-workflow`** | Issue anchoring (`#<id>`), feature branch isolation (`<type>/<slug>-#<id>`), conventional commits, deterministic multi-remote sync, and squash PR governance. | [`.gemini/skills/github-workflow/`](.gemini/skills/github-workflow/) |
+| **`autodesk-fusion`** | Parametric CAD modeling, STEP export, and Fusion inspection for SPARK enclosure and fit-test parts. | [`.gemini/skills/autodesk-fusion/`](.gemini/skills/autodesk-fusion/) |
+| **`blender`** | Mesh cleanup, visualization, round-trip checks, and print-preparation evidence for SPARK parts. | [`.gemini/skills/blender/`](.gemini/skills/blender/) |
+| **`freecad`** | Parametric solid modeling, STEP/STL inspection, and reproducible FreeCAD workflows for SPARK parts. | [`.gemini/skills/freecad/`](.gemini/skills/freecad/) |
+| **`bambu-studio-workflow`** | Validate STL files, generate A1 TPU 95A slicing presets, and hand off `.3mf` projects for manual review. | [`.gemini/skills/bambu-studio-workflow/`](.gemini/skills/bambu-studio-workflow/) |
 | **`background-task-governance`** | Prevents deadlocked processes on Windows. Zero interactive prompts, zero elevated UAC commands, script-first execution, and proactive 60s timeout watchdogs. | [`.gemini/skills/background-task-governance/`](.gemini/skills/background-task-governance/) |
 | **`edge-ai-model-forge`** | Quantization clipping prevention, asymmetric focal loss, sub-100KB INT8 FlatBuffers, and ESP-NN vector kernel linkage on ESP32-S3. | [`.gemini/skills/edge-ai-model-forge/`](.gemini/skills/edge-ai-model-forge/) |
 | **`latex-thesis-architect`** | Academic thesis defense compilation (`docs/SPARK_Mid_Defense/`, `docs/SPARK_Final_Defense/`), CPM DAG orchestration, and evidence audit registers. | [`.gemini/skills/latex-thesis-architect/`](.gemini/skills/latex-thesis-architect/) |
