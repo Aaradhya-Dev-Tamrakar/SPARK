@@ -26,6 +26,8 @@ from typing import Any
 
 A1_BUILD_VOLUME_MM: tuple[float, float, float] = (256.0, 256.0, 256.0)
 DEFAULT_MACHINE_PRESET = "Bambu Lab A1 0.4 nozzle"
+TPU_SAFE_MACHINE_PRESET = "Bambu Lab A1 0.4 nozzle - TPU Safe (225C)"
+TPU_NOZZLE_CEILING_C = 230
 DEFAULT_PROCESS_PRESETS: dict[str, str] = {
     "standard": "0.20mm Standard @BBL A1",
     "strength": "0.20mm Strength @BBL A1",
@@ -52,6 +54,7 @@ ANYCUBIC_TPU_95A_OVERRIDES: dict[str, Any] = {
     "default_filament_colour": ["#1A1A1A"],
     "compatible_printers": [
         "Bambu Lab A1 0.4 nozzle",
+        TPU_SAFE_MACHINE_PRESET,
         "Bambu Lab A1 0.6 nozzle",
         "Bambu Lab A1 0.8 nozzle",
     ],
@@ -147,7 +150,9 @@ def inspect_environment(
     filaments = presets_section.get("filaments", [])
     preset_folder = str(app_section.get("preset_folder", "default"))
     user_filament_dir = appdata / "user" / preset_folder / "filament"
+    user_machine_dir = appdata / "user" / preset_folder / "machine"
     custom_preset_path = user_filament_dir / f"{CUSTOM_FILAMENT_NAME}.json"
+    tpu_safe_machine_path = user_machine_dir / f"{TPU_SAFE_MACHINE_PRESET}.json"
 
     warnings: list[str] = []
     if not exe or not exe.is_file():
@@ -160,6 +165,10 @@ def inspect_environment(
     if not custom_preset_path.is_file():
         warnings.append(
             f"Custom preset '{CUSTOM_FILAMENT_NAME}' not yet installed in {user_filament_dir}."
+        )
+    if not tpu_safe_machine_path.is_file():
+        warnings.append(
+            f"TPU-safe machine preset '{TPU_SAFE_MACHINE_PRESET}' not yet installed in {user_machine_dir}."
         )
 
     return {
@@ -174,6 +183,8 @@ def inspect_environment(
         "configured_filaments": filaments,
         "custom_tpu_preset_installed": custom_preset_path.is_file(),
         "custom_tpu_preset_path": str(custom_preset_path),
+        "tpu_safe_machine_installed": tpu_safe_machine_path.is_file(),
+        "tpu_safe_machine_path": str(tpu_safe_machine_path),
         "warnings": warnings,
     }
 
@@ -297,6 +308,80 @@ def install_user_filament_preset(
             f"user_id = {user_id}",
             f"setting_id = PFUS{digest}",
             "base_id = GFSU99_01",
+            f"updated_time = {int(time.time())}",
+            "",
+        ]
+    )
+    info_path.write_text(info_content, encoding="utf-8")
+    return json_path, info_path
+
+
+def build_tpu_safe_start_gcode(base_start_gcode: str) -> str:
+    """Cap Bambu A1 startup flush/purge temperatures to initial-layer filament temp."""
+    target_expr = "{nozzle_temperature_initial_layer[initial_extruder]}"
+    updated = base_start_gcode
+    updated = re.sub(
+        r"\b(M104|M109)\s+S250\b",
+        rf"\1 S{target_expr}",
+        updated,
+    )
+    updated = updated.replace(
+        "T{flush_temperatures[initial_no_support_extruder]}",
+        f"T{target_expr}",
+    )
+    updated = updated.replace(
+        "M109 S{flush_temperatures[initial_no_support_extruder]} H300",
+        f"M109 S{target_expr} H300",
+    )
+    return updated
+
+
+def install_user_machine_preset(
+    appdata_dir: Path | None = None,
+    preset_name: str = TPU_SAFE_MACHINE_PRESET,
+    base_preset: str = DEFAULT_MACHINE_PRESET,
+) -> tuple[Path, Path]:
+    """Install a GUI-selectable TPU-safe A1 machine preset (.json + .info) capping startup purge."""
+    appdata = appdata_dir or default_bambu_appdata()
+    conf_path = appdata / "BambuStudio.conf"
+    preset_folder = "default"
+    version = "02.09.02.62"
+    user_id = "default"
+    if conf_path.is_file():
+        conf = load_bambu_conf(conf_path)
+        app_section = conf.get("app", {})
+        preset_folder = str(app_section.get("preset_folder", "default"))
+        version = str(app_section.get("version", version))
+        user_id = preset_folder
+
+    system_dir = appdata / "system" / "BBL"
+    base_resolved = resolve_preset_chain(base_preset, "machine", system_dir)
+    safe_start_gcode = build_tpu_safe_start_gcode(str(base_resolved.get("machine_start_gcode", "")))
+
+    machine_dir = appdata / "user" / preset_folder / "machine"
+    machine_dir.mkdir(parents=True, exist_ok=True)
+
+    payload: dict[str, Any] = {
+        "type": "machine",
+        "from": "User",
+        "inherits": base_preset,
+        "instantiation": "true",
+        "name": preset_name,
+        "printer_settings_id": preset_name,
+        "version": version,
+        "machine_start_gcode": safe_start_gcode,
+    }
+    json_path = machine_dir / f"{preset_name}.json"
+    info_path = machine_dir / f"{preset_name}.info"
+    json_path.write_text(json.dumps(payload, indent=4) + "\n", encoding="utf-8")
+
+    digest = hashlib.sha256(preset_name.encode("utf-8")).hexdigest()[:14].upper()
+    info_content = "\n".join(
+        [
+            "sync_info = ",
+            f"user_id = {user_id}",
+            f"setting_id = PMUS{digest}",
+            "base_id = GM030",
             f"updated_time = {int(time.time())}",
             "",
         ]
@@ -509,7 +594,9 @@ def build_flattened_preset_bundle(
     process_preset: str = DEFAULT_PROCESS_PRESETS["standard"],
     filament_preset: str = DEFAULT_FILAMENT_BASE,
     filament_overrides: dict[str, Any] | None = None,
+    process_overrides: dict[str, Any] | None = None,
     bed_type: str = DEFAULT_BED_TYPE,
+    tpu_safe_machine: bool = True,
 ) -> tuple[Path, Path, Path]:
     """Write flattened machine, process, and filament JSON files for Bambu Studio CLI."""
     appdata = appdata_dir or default_bambu_appdata()
@@ -528,12 +615,20 @@ def build_flattened_preset_bundle(
     presets_dir.mkdir(parents=True, exist_ok=True)
 
     machine_data = resolve_preset_chain(machine_preset, "machine", system_dir, user_dir=user_dir)
+    if tpu_safe_machine and machine_data.get("machine_start_gcode"):
+        machine_data["machine_start_gcode"] = build_tpu_safe_start_gcode(
+            str(machine_data["machine_start_gcode"])
+        )
+
+    merged_process_overrides: dict[str, Any] = {"curr_bed_type": bed_type}
+    if process_overrides:
+        merged_process_overrides.update(process_overrides)
     process_data = resolve_preset_chain(
         process_preset,
         "process",
         system_dir,
         user_dir=user_dir,
-        overrides={"curr_bed_type": bed_type},
+        overrides=merged_process_overrides,
     )
     applied_overrides = (
         ANYCUBIC_TPU_95A_OVERRIDES if filament_overrides is None else filament_overrides
@@ -563,6 +658,9 @@ def slice_stl(
     exe_path: Path | None = None,
     orient: bool = False,
     debug_level: int = 2,
+    wall_loops: int | None = None,
+    tpu_safe_machine: bool = True,
+    max_nozzle_temp_c: int = TPU_NOZZLE_CEILING_C,
 ) -> dict[str, Any]:
     """Validate an STL, slice it via Bambu Studio CLI for A1 + Anycubic TPU 95A, and save slice_report.json."""
     stl_resolved = stl_path.resolve()
@@ -579,10 +677,13 @@ def slice_stl(
     out_resolved = output_dir.resolve()
     out_resolved.mkdir(parents=True, exist_ok=True)
     process_preset = DEFAULT_PROCESS_PRESETS.get(process_variant, process_variant)
+    process_overrides = {"wall_loops": str(wall_loops)} if wall_loops is not None else None
     machine_json, process_json, filament_json = build_flattened_preset_bundle(
         out_resolved,
         appdata_dir=appdata_dir,
         process_preset=process_preset,
+        process_overrides=process_overrides,
+        tpu_safe_machine=tpu_safe_machine,
     )
 
     threemf_path = out_resolved / f"{stl_resolved.stem}.3mf"
@@ -627,16 +728,24 @@ def slice_stl(
         )
 
     metrics = parse_slice_info_from_3mf(threemf_path)
+    exceeds_ceiling = [t for t in metrics.nozzle_temps_c if t > max_nozzle_temp_c]
     report = {
-        "printer": DEFAULT_MACHINE_PRESET,
+        "printer": TPU_SAFE_MACHINE_PRESET if tpu_safe_machine else DEFAULT_MACHINE_PRESET,
         "process": process_preset,
+        "wall_loops_override": wall_loops,
         "filament": CUSTOM_FILAMENT_NAME,
+        "thermal_ceiling_c": max_nozzle_temp_c,
+        "exceeds_thermal_ceiling": bool(exceeds_ceiling),
         "stl_validation": asdict(validation),
         "slice_metrics": asdict(metrics),
         "cli_command": cmd,
     }
     report_path = out_resolved / "slice_report.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if exceeds_ceiling:
+        raise RuntimeError(
+            f"Exported G-code exceeds TPU thermal ceiling ({max_nozzle_temp_c} C): {exceeds_ceiling}"
+        )
     return report
 
 
@@ -679,6 +788,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_slice.add_argument("stl", type=Path)
     p_slice.add_argument("--output-dir", type=Path, required=True)
     p_slice.add_argument("--process", default="standard")
+    p_slice.add_argument("--wall-loops", type=int, default=None)
+    p_slice.add_argument("--no-tpu-safe-machine", action="store_true")
+    p_slice.add_argument("--max-nozzle-temp", type=int, default=TPU_NOZZLE_CEILING_C)
     p_slice.add_argument("--orient", action="store_true")
     p_slice.add_argument("--open", action="store_true", help="Open exported .3mf in Bambu Studio")
     p_slice.add_argument("--appdata", type=Path, default=None)
@@ -705,7 +817,8 @@ def main(argv: list[str] | None = None) -> int:
         installed: list[str] = []
         if args.install_user_preset:
             j_path, i_path = install_user_filament_preset(appdata_dir=args.appdata)
-            installed = [str(j_path), str(i_path)]
+            mj_path, mi_path = install_user_machine_preset(appdata_dir=args.appdata)
+            installed = [str(j_path), str(i_path), str(mj_path), str(mi_path)]
         m, p, f = build_flattened_preset_bundle(
             args.output_dir,
             appdata_dir=args.appdata,
@@ -731,6 +844,9 @@ def main(argv: list[str] | None = None) -> int:
             appdata_dir=args.appdata,
             exe_path=args.exe,
             orient=args.orient,
+            wall_loops=args.wall_loops,
+            tpu_safe_machine=not args.no_tpu_safe_machine,
+            max_nozzle_temp_c=args.max_nozzle_temp,
         )
         print(json.dumps(report, indent=2))
         if args.open:
