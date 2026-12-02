@@ -12,7 +12,9 @@ import pytest
 from tools.bambu_workflow import (
     ANYCUBIC_TPU_95A_OVERRIDES,
     build_flattened_preset_bundle,
+    build_tpu_safe_start_gcode,
     install_user_filament_preset,
+    install_user_machine_preset,
     load_bambu_conf,
     parse_slice_info_from_3mf,
     resolve_preset_chain,
@@ -276,3 +278,86 @@ def test_install_preset_and_slice_stl_command_isolation(
     m, p, f = build_flattened_preset_bundle(tmp_path / "bundle", appdata_dir=appdata)
     assert json.loads(f.read_text(encoding="utf-8"))["nozzle_temperature"] == ["220"]
     assert m.is_file() and p.is_file()
+
+
+def test_tpu_safe_start_gcode_and_indented_ceiling_detection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sample_start = (
+        "M620 S[initial_no_support_extruder]A\n"
+        "    M104 S250\n"
+        "    M620.1 E F100 T{flush_temperatures[initial_no_support_extruder]}\n"
+        "    M109 S250 ;set nozzle to common flush temp\n"
+        "    M109 S{flush_temperatures[initial_no_support_extruder]} H300\n"
+    )
+    safe_start = build_tpu_safe_start_gcode(sample_start)
+    assert "250" not in safe_start
+    assert "flush_temperatures" not in safe_start
+    assert "M104 S{nozzle_temperature_initial_layer[initial_extruder]}" in safe_start
+    assert "M109 S{nozzle_temperature_initial_layer[initial_extruder]} H300" in safe_start
+
+    appdata = tmp_path / "BambuStudio"
+    system_dir = appdata / "system" / "BBL"
+    for cat in ("machine", "process", "filament"):
+        (system_dir / cat).mkdir(parents=True)
+    (appdata / "BambuStudio.conf").write_text(
+        json.dumps({"app": {"preset_folder": "48865370"}}),
+        encoding="utf-8",
+    )
+    (system_dir / "machine" / "Bambu Lab A1 0.4 nozzle.json").write_text(
+        json.dumps(
+            {
+                "type": "machine",
+                "name": "Bambu Lab A1 0.4 nozzle",
+                "machine_start_gcode": sample_start,
+            }
+        ),
+        encoding="utf-8",
+    )
+    (system_dir / "process" / "0.20mm Standard @BBL A1.json").write_text(
+        json.dumps({"type": "process", "name": "0.20mm Standard @BBL A1", "wall_loops": "2"}),
+        encoding="utf-8",
+    )
+    (system_dir / "filament" / "Generic TPU @BBL A1.json").write_text(
+        json.dumps({"type": "filament", "name": "Generic TPU @BBL A1"}),
+        encoding="utf-8",
+    )
+
+    mj, mi = install_user_machine_preset(appdata_dir=appdata)
+    assert mj.is_file() and mi.is_file()
+    assert "48865370" in str(mj)
+    assert "250" not in json.loads(mj.read_text(encoding="utf-8"))["machine_start_gcode"]
+
+    m, p, _ = build_flattened_preset_bundle(
+        tmp_path / "bundle_4w",
+        appdata_dir=appdata,
+        process_overrides={"wall_loops": "4"},
+    )
+    assert "250" not in json.loads(m.read_text(encoding="utf-8"))["machine_start_gcode"]
+    assert json.loads(p.read_text(encoding="utf-8"))["wall_loops"] == "4"
+
+    stl_path = tmp_path / "coupon.stl"
+    _write_binary_stl(stl_path, _cube_triangles(15.0))
+    fake_exe = tmp_path / "bambu-studio.exe"
+    fake_exe.write_bytes(b"")
+
+    def fake_run_hot(cmd: list[str], cwd: str, **kwargs: object) -> object:
+        threemf = Path(cwd) / "coupon.3mf"
+        with zipfile.ZipFile(threemf, "w") as zf:
+            zf.writestr(
+                "Metadata/plate_1.gcode",
+                "; total layer number: 10\n    M104 S250\n    M109 S250 H300\n",
+            )
+
+        class _Proc:
+            returncode = 0
+            stdout = ""
+            stderr = ""
+
+        return _Proc()
+
+    monkeypatch.setattr("tools.bambu_workflow.subprocess.run", fake_run_hot)
+    with pytest.raises(RuntimeError, match="exceeds TPU thermal ceiling"):
+        slice_stl(
+            stl_path, tmp_path / "hot_out", appdata_dir=appdata, exe_path=fake_exe, wall_loops=4
+        )
