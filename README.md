@@ -25,11 +25,14 @@
 
 ### Delivery Milestones
 
-| Phase | GitHub milestone | Status and exit condition |
-| :--- | :--- | :--- |
-| Pre-procurement readiness | [Pre-Procurement Readiness](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/1) | **Current.** Complete BOM review, protocol activity mapping, and ethics preparation before ordering. |
-| Procurement and hardware bring-up | [Hardware Bring-Up](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/2) | **Queued.** Procurement starts next semester after the holidays; assemble and validate the logger after parts arrive. |
-| Integration and validation | [System Integration and Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/3) | **Later.** Complete dependent gateway, explainability, model-reporting, and integrated validation work. |
+| Phase | GitHub milestone | Label color | Status and exit condition |
+| :--- | :--- | :--- | :--- |
+| Pre-procurement readiness | [Pre-Procurement Readiness](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/1) | #1D4ED8 | **Current.** Complete BOM review, protocol activity mapping, and ethics preparation before ordering. |
+| Procurement and hardware bring-up | [Hardware Bring-Up](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/2) | #B45309 | **Queued.** Procurement starts next semester after the holidays; assemble and validate the logger after parts arrive. |
+| Integration and validation | [System Integration and Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/3) | #6D28D9 | **Later.** Complete dependent gateway, explainability, model-reporting, and integrated validation work. |
+| Prototype fit | [Prototype Fit Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/4) | #0F766E | CAD and A1 project merged. Print inspection, dimensions, screw engagement, and attachment retention are tracked in [issue #32](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/32). |
+
+Issues and pull requests use the label **milestone: <name>** for their assigned phase.
 
 Milestones have no due dates until the next-semester ordering and delivery windows are confirmed.
 

@@ -7,6 +7,8 @@ _Optimized for day-to-day use. Full history/rationale archive moved to §7
 
 **Last updated:** December 3, 2026 (v66 — Shared-Core PLA Fit Prototype, Issue #32) •
 
+Current phase labels and colors are listed in [Delivery Milestones](../README.md#delivery-milestones). The [shared-core PLA handoff](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) is merged. Physical inspection, measurements, screw engagement, and retention remain open under [Prototype Fit Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/4) in [issue #32](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/32).
+
 **v66 change log (December 3, 2026 — Shared-Core PLA Fit Prototype, Issue #32):**
 
 - Added the shared-core packaging mock-up under [`shared-core-prototype-v01`](design-assets/shared-core-prototype-v01/), including CadQuery source, STEP/STL exports, assembled preview, and a one-plate Bambu Studio A1 Generic PLA project. See [`PROTOTYPE_HANDOFF.md`](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) for modeled screw interfaces and the print evidence boundary.

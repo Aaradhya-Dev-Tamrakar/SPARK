@@ -1,6 +1,6 @@
 # Shared-core PLA prototype handoff
 
-**Tracking:** [SPARK issue #32](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/32). The separate TPU CAD/profile task remains tracked by issue #4.
+**Tracking:** [Prototype Fit Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/4) uses the teal label (#0F766E). [PR #33](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/pull/33) merged the CAD and A1 project into main. Record print inspection, measured dimensions, screw engagement, and attachment retention in [SPARK issue #32](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/32). The separate TPU CAD/profile task remains tracked by issue #4.
 
 **Evidence state:** generated CAD and a Bambu Studio slice are available; the print was started in the prior session. The last observed printer status was layer 2/107, so completion and physical inspection are not established here.
 
