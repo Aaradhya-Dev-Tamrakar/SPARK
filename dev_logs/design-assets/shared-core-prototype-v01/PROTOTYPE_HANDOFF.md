@@ -21,5 +21,3 @@ Nominal geometry in the source models uses Ø2.9 mm clearance holes in the enclo
 The prior Bambu Studio session used Generic PLA on a Bambu Lab A1, with supports enabled after arranging the parts on one plate. The recorded slicer estimate was about 4 h 8 min and 102.66 g. The print job was accepted and started; the last observed status was 2/107 layers with about 4 h remaining. These are historical session observations and should not be read as the current printer status or a completed print.
 
 This is a fit mock-up only. No dimensions, screw fit, assembly, retention, comfort, garment compatibility, TPU behavior, or wearable performance have been physically validated. Do not treat this PLA prototype as wearable-ready or as completing the TPU CAD/profile work in issue #4.
-
-
