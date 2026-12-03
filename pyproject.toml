@@ -7,7 +7,7 @@ name = "spark"
 version = "0.1.0"
 description = "Signal Pattern Analysis & Real-time Kinetics — Two-layer gated wearable fall detection system"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "Aaradhya Dev Tamrakar", email = "aaradhyadevtmr@gmail.com" },
@@ -46,7 +46,7 @@ include = ["gateway*", "training*", "tools*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 exclude = [
     ".git",
     ".venv",

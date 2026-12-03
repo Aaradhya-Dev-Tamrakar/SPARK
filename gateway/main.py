@@ -32,7 +32,7 @@ import json
 import logging
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from gateway.receiver.receiver import BleReceiver, NullReceiver, ReplayReceiver, SerialReceiver
@@ -156,7 +156,7 @@ def handle_event(
     )
 
     # 2. Build report view model
-    ts_str = datetime.fromtimestamp(event.timestamp_ms / 1000.0, tz=timezone.utc).strftime(
+    ts_str = datetime.fromtimestamp(event.timestamp_ms / 1000.0, tz=UTC).strftime(
         "%Y-%m-%d %H:%M:%S UTC"
     )
     report_data = ReportData(

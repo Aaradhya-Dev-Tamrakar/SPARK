@@ -11,7 +11,7 @@ and dual-format companion PDF and HTML dossiers.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from gateway.report.html_report import generate_html_report
@@ -46,11 +46,11 @@ def regenerate_all_reports(store_dir: str | Path = "data/gateway_events") -> dic
 
         ts_ms = payload.get("timestamp_ms", 0)
         if ts_ms:
-            ts_str = datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc).strftime(
+            ts_str = datetime.fromtimestamp(ts_ms / 1000.0, tz=UTC).strftime(
                 "%Y-%m-%d %H:%M:%S UTC"
             )
         else:
-            ts_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+            ts_str = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
         confidence = float(payload.get("confidence", 0.0))
         report_data = ReportData(

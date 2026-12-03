@@ -13,7 +13,7 @@ acknowledgement blocks.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -43,7 +43,7 @@ class ReportData:
 # Default dummy data for testing layout
 DUMMY_EVENT = ReportData(
     event_id="EVT-20260820-001",
-    timestamp_iso=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    timestamp_iso=datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC"),
     severity_score=0.88,
     cnn_confidence=0.94,
     shap_top_feature="a_z",
