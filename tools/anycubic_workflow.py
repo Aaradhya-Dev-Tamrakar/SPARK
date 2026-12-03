@@ -64,10 +64,7 @@ def default_anycubic_exe() -> Path | None:
     )
     if local_appdata:
         candidates.append(
-            Path(local_appdata)
-            / "Programs"
-            / "AnycubicSlicerNext"
-            / "AnycubicSlicerNext.exe"
+            Path(local_appdata) / "Programs" / "AnycubicSlicerNext" / "AnycubicSlicerNext.exe"
         )
     return next((path for path in candidates if path.is_file()), None)
 
@@ -165,7 +162,7 @@ def parse_gcode_metrics(gcode_path: Path, metadata_path: Path) -> SliceMetrics:
     text = gcode_path.read_text(encoding="utf-8", errors="replace")
     nozzle_temps: list[int] = []
     bed_temps: list[int] = []
-    remaining_minutes: int | None = None
+    prediction_seconds: int | None = None
 
     for line in text.splitlines():
         stripped = line.strip()
@@ -183,9 +180,14 @@ def parse_gcode_metrics(gcode_path: Path, metadata_path: Path) -> SliceMetrics:
                     target.append(value)
             continue
 
-        m73 = re.match(r"^M73\b.*?\bR\s*(\d+)", stripped, re.IGNORECASE)
-        if m73:
-            remaining_minutes = int(m73.group(1))
+        if prediction_seconds is None and re.match(r"^M73\b", stripped, re.IGNORECASE):
+            m_normal = re.search(r"\bNormalR(\d+(?:\.\d+)?)s\b", stripped, re.IGNORECASE)
+            if m_normal:
+                prediction_seconds = int(round(float(m_normal.group(1))))
+            else:
+                m73 = re.match(r"^M73\b.*?\bR\s*(\d+(?:\.\d+)?)", stripped, re.IGNORECASE)
+                if m73:
+                    prediction_seconds = int(round(float(m73.group(1)) * 60))
 
         m_nozzle = re.match(r"^(?:M104|M109)\s+(?:[A-Z]\d*\s+)*S(\d+(?:\.\d+)?)", stripped)
         if m_nozzle:
@@ -199,7 +201,6 @@ def parse_gcode_metrics(gcode_path: Path, metadata_path: Path) -> SliceMetrics:
                 bed_temps.append(temp)
 
     layer_match = re.search(r";\s*total layer number:\s*(\d+)", text, re.IGNORECASE)
-    prediction_seconds = remaining_minutes * 60 if remaining_minutes is not None else None
     return SliceMetrics(
         gcode_path=str(gcode_path),
         metadata_path=str(metadata_path),

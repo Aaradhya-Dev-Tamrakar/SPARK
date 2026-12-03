@@ -84,9 +84,7 @@ def _write_profiles(appdata: Path) -> None:
         },
     }
     for category, data in profiles.items():
-        (root / category / f"{data['name']}.json").write_text(
-            json.dumps(data), encoding="utf-8"
-        )
+        (root / category / f"{data['name']}.json").write_text(json.dumps(data), encoding="utf-8")
 
 
 def test_validate_stl_uses_kobra3_build_volume(tmp_path: Path) -> None:
@@ -129,8 +127,8 @@ def test_parse_gcode_metrics_reads_g9111_and_m73_r_time(tmp_path: Path) -> None:
         "; total layer number: 42\n"
         "; M104 S250 comment must be ignored\n"
         "G9111 bedTemp=45 extruderTemp=225\n"
-        "M73 R18\n"
-        "M73 R12\n"
+        "M73 P0 R18\n"
+        "M73 P100 R0\n"
         "G9111 bedTemp:50 extruderTemp:230\n"
         "M104 S220\n",
         encoding="utf-8",
@@ -138,8 +136,8 @@ def test_parse_gcode_metrics_reads_g9111_and_m73_r_time(tmp_path: Path) -> None:
     metadata.write_text("{}", encoding="utf-8")
 
     metrics = parse_gcode_metrics(gcode, metadata)
-    assert metrics.prediction_seconds == 12 * 60
-    assert metrics.prediction_formatted == "12m 0s"
+    assert metrics.prediction_seconds == 18 * 60
+    assert metrics.prediction_formatted == "18m 0s"
     assert metrics.layer_count == 42
     assert metrics.nozzle_temps_c == [225, 230, 220]
     assert metrics.bed_temps_c == [45, 50]
@@ -162,9 +160,7 @@ def test_slice_stl_uses_required_cli_outputs_and_never_prints(
         captured["cwd"] = cwd
         destination = Path(cwd)
         (destination / "plate_1.gcode").write_text(
-            "; total layer number: 20\n"
-            "G9111 bedTemp=45 extruderTemp=225\n"
-            "M73 R10\n",
+            "; total layer number: 20\nG9111 bedTemp=45 extruderTemp=225\nM73 R10\n",
             encoding="utf-8",
         )
         (destination / "plate_1.gcode.metadata").write_text("{}", encoding="utf-8")
