@@ -55,6 +55,8 @@ graph LR
 
 ## 3. Detailed Milestone Progress & Deliverables
 
+For status after the reporting period, see [Delivery Milestones](../README.md#delivery-milestones) and the [shared-core PLA prototype handoff](../dev_logs/design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md).
+
 ### 3.1 Tier 1: Embedded Firmware & Hardware Platform
 
 * **Layer 1 Pre-Impact Heuristic Gate**:
