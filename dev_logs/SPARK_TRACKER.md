@@ -1,11 +1,18 @@
-# SPARK — Signal Pattern Analysis & Real-time Kinetics — Project Tracker (v64)
+# SPARK — Signal Pattern Analysis & Real-time Kinetics — Project Tracker (v66)
 
 _Optimized for day-to-day use. Full history/rationale archive moved to §7
 (Appendix) — read once, not needed for weekly tracking._
 
 > **Thesis audit snapshot (October 14, 2026; Issue #13):** Independent [mid-defense](../docs/SPARK_Mid_Defense/main.tex) and [final-defense draft](../docs/SPARK_Final_Defense/main.tex) sources preserve KEC metadata and the proposal. See [report index](../docs/THESIS_REPORTS.md) for PDFs and evidence boundaries. Current model preprocessing is 100 Hz, 200×6, 2 s; a 200 Hz logger is a separate planned acquisition path. Driver/TFLite code is stubbed, so model embedding does not establish on-device execution. October model/config results and the August test/quantization reports are separate generations; October safety threshold 0.4236 in the Colab log conflicts with 0.4065 in metadata. Laptop timing and battery estimates do not establish wearable measurements. Human fall detection remains primary; robotics is a planned, unexecuted protocol. Calendar dates remain unset.
 
-**Last updated:** December 3, 2026 (v65 — DI-03 v02 TPU Print Observations & Controlled Follow-up, Issue #30) •
+**Last updated:** December 3, 2026 (v66 — Shared-Core PLA Fit Prototype, Issue #32) •
+
+**v66 change log (December 3, 2026 — Shared-Core PLA Fit Prototype, Issue #32):**
+
+- Added the shared-core packaging mock-up under [`shared-core-prototype-v01`](design-assets/shared-core-prototype-v01/), including CadQuery source, STEP/STL exports, assembled preview, and a one-plate Bambu Studio A1 Generic PLA project. See [`PROTOTYPE_HANDOFF.md`](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) for modeled screw interfaces and the print evidence boundary.
+- The previous session recorded the print starting at layer 2/107; its current status and outcome are not established here. Dimensions, screw engagement, assembly, fit, retention, comfort, and garment compatibility remain unvalidated. This PLA mock-up does not complete TPU CAD/profile work tracked by issue #4.
+
+<!-- previous current tracker: v65, December 3, 2026 -->
 
 **v65 change log (December 3, 2026 — DI-03 v02 TPU Print Observations & Controlled Follow-up, Issue #30):**
 
