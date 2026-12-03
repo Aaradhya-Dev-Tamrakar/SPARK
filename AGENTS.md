@@ -14,6 +14,11 @@ Apply this lightweight evidence standard to project decisions, reports, issue up
 - **Protect evaluation:** tune preprocessing, thresholds, and adaptation using development data only. Keep evaluation subjects separate, record sample sizes and relevant uncertainty, and report misses and false alarms. Wrist-to-waist transfer is a hypothesis until the defined comparison supports it. Volunteer recording requires validated acquisition and required institutional approval.
 - **Close work with direct evidence:** link the artifact or run that meets each acceptance criterion. Keep unresolved blockers and untested assumptions open. Reconcile contradictory status descriptions against owning source and measured evidence before repeating a completion claim.
 
+## SPARK Pull Request Merge Policy
+
+- Pull requests authored by repository maintainer AaradhyaDT may be merged directly after local verification passes and all required remote CI checks pass. Peer review is not a merge prerequisite for these maintainer PRs.
+- Use squash merge and delete the source branch after merging. This SPARK-specific policy takes precedence over generic peer-review defaults in shared workflow skills. It does not change review expectations for other repositories or for PRs authored by other contributors.
+
 Current priorities are measured component packaging, reliable dual-node acquisition and synchronization, real embedded inference, and integrated evaluation. Custom attachment mechanisms and product styling should support these milestones. Use brainstorm's evidence policy as methodological reference; SPARK records must stand on their own evidence and contain no private tooling context.
 
 ### Quick Command Reference
