@@ -5,7 +5,16 @@ _Optimized for day-to-day use. Full history/rationale archive moved to §7
 
 > **Thesis audit snapshot (October 14, 2026; Issue #13):** Independent [mid-defense](../docs/SPARK_Mid_Defense/main.tex) and [final-defense draft](../docs/SPARK_Final_Defense/main.tex) sources preserve KEC metadata and the proposal. See [report index](../docs/THESIS_REPORTS.md) for PDFs and evidence boundaries. Current model preprocessing is 100 Hz, 200×6, 2 s; a 200 Hz logger is a separate planned acquisition path. Driver/TFLite code is stubbed, so model embedding does not establish on-device execution. October model/config results and the August test/quantization reports are separate generations; October safety threshold 0.4236 in the Colab log conflicts with 0.4065 in metadata. Laptop timing and battery estimates do not establish wearable measurements. Human fall detection remains primary; robotics is a planned, unexecuted protocol. Calendar dates remain unset.
 
-**Last updated:** October 30, 2026 (v64 — Day-1 Ready Master BOM, Full 3-Node Power Parity & NPR 17,677 Locked Total) •
+**Last updated:** December 3, 2026 (v65 — DI-03 v02 TPU Print Observations & Controlled Follow-up, Issue #30) •
+
+**v65 change log (December 3, 2026 — DI-03 v02 TPU Print Observations & Controlled Follow-up, Issue #30):**
+
+- Added [`TPU_PRINT_HANDOFF.md`](design-assets/di03-fit-coupon-v02/TPU_PRINT_HANDOFF.md) to record the user-submitted photo observations of stringing and rough top surfaces, separate observed evidence from unconfirmed printer/profile and fit details, and define a controlled next TPU trial.
+- Updated [`BAMBU_A1_TPU_WORKFLOW.md`](../docs/BAMBU_A1_TPU_WORKFLOW.md) and [`AGENTS.md`](../AGENTS.md) with links to the evidence-bounded handoff. Updated the earlier slice plan to preserve its historical state while recording the subsequent photo evidence.
+- The user reports a shared dryer with 45 °C PLA and 55 °C TPU settings. The next trial calls for drying TPU separately from active PLA drying and recording actual duration. Neither temperature is asserted here as manufacturer-approved for the particular spool.
+- **Evidence limits:** printer identity and physical profile for the photographed prints are unconfirmed; dimensions, board fit/retention, and drying effect have not been measured. No fit or product readiness claim is made.
+
+<!-- previous current tracker: v64, October 30, 2026 -->
 
 <!-- previous: (v63 — Procurement BOM Reconciliation, Vendor Consolidation & Sensor Redundancy Lock) ·
 
