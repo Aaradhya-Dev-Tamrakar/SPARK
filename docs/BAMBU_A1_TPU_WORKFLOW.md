@@ -8,6 +8,7 @@ Repeatable CAD-to-slicer pipeline for **Bambu Lab A1 (`0.4 mm` nozzle)** printin
 
 - **Spool Mounting:** Load TPU 95A on the **External Spool** holder on the Bambu Lab A1. Do **not** route soft TPU through AMS Lite.
 - **Moisture & Drying:** Keep spool sealed/dried (`avoid damp environment` per manufacturer box). Wet TPU causes stringing and inconsistent extrusion.
+- **Defect follow-up:** DI-03 v02 photos show stringing and uneven top surfaces, but do not identify the printer, exact settings, or spool condition. Use the controlled checklist in [`TPU_PRINT_HANDOFF.md`](../dev_logs/design-assets/di03-fit-coupon-v02/TPU_PRINT_HANDOFF.md); dry TPU separately from PLA when the dryer cannot hold both materials' selected temperatures at once.
 - **Stock Profile Hazard (`Generic TPU @BBL A1`):** Bambu Studio's built-in `Generic TPU @BBL A1` inherits `nozzle_temperature = 240 °C` from `fdm_filament_tpu`, which exceeds Anycubic TPU 95A's **`200–230 °C`** rating. Always use the custom overrides below (`220 °C` print / `225 °C` initial layer).
 - **Manual Print Gate:** Headless CLI slicing prepares a `.3mf` and opens it in Bambu Studio. Never auto-start printing or heating unattended; always inspect the sliced toolpath and click **Print plate** manually.
 

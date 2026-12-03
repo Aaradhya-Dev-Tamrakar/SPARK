@@ -1,0 +1,67 @@
+{
+  "printer": "Bambu Lab A1 0.4 nozzle - TPU Safe (225C)",
+  "process": "0.20mm Standard @BBL A1",
+  "wall_loops_override": null,
+  "filament": "Anycubic TPU 95A Black (SP-0005) @BBL A1",
+  "thermal_ceiling_c": 230,
+  "exceeds_thermal_ceiling": false,
+  "stl_validation": {
+    "path": "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\dev_logs\\design-assets\\di03-fit-coupon-v02\\di03-fit-coupon-v02.stl",
+    "format": "binary",
+    "triangle_count": 2676,
+    "bounds_mm": {
+      "x": 54.0,
+      "y": 30.0,
+      "z": 7.5
+    },
+    "min_coords_mm": [
+      -0.0,
+      -0.0,
+      0.0
+    ],
+    "max_coords_mm": [
+      54.0,
+      30.0,
+      7.5
+    ],
+    "fits_build_volume": true,
+    "is_watertight_manifold": true,
+    "degenerate_triangles": 0
+  },
+  "slice_metrics": {
+    "threemf_path": "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\scratch\\prototype_runs\\di03-v02-2026-12-03\\tpu\\slice\\di03-fit-coupon-v02.3mf",
+    "prediction_seconds": 2306,
+    "prediction_formatted": "38m 26s",
+    "weight_grams": 6.61,
+    "filament_meters": 2.25,
+    "layer_count": 37,
+    "support_used": false,
+    "nozzle_temps_c": [
+      140,
+      25,
+      225,
+      220,
+      170,
+      175
+    ],
+    "bed_temps_c": [
+      45
+    ]
+  },
+  "cli_command": [
+    "C:\\Program Files\\Bambu Studio\\bambu-studio.exe",
+    "--load-settings",
+    "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\scratch\\prototype_runs\\di03-v02-2026-12-03\\tpu\\slice\\presets\\machine.json;F:\\Aaradhya-Dev-Tamrakar\\SPARK\\scratch\\prototype_runs\\di03-v02-2026-12-03\\tpu\\slice\\presets\\process.json",
+    "--load-filaments",
+    "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\scratch\\prototype_runs\\di03-v02-2026-12-03\\tpu\\slice\\presets\\filament.json",
+    "--slice",
+    "0",
+    "--debug",
+    "2",
+    "--outputdir",
+    "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\scratch\\prototype_runs\\di03-v02-2026-12-03\\tpu\\slice",
+    "--export-3mf",
+    "di03-fit-coupon-v02.3mf",
+    "F:\\Aaradhya-Dev-Tamrakar\\SPARK\\dev_logs\\design-assets\\di03-fit-coupon-v02\\di03-fit-coupon-v02.stl"
+  ]
+}
