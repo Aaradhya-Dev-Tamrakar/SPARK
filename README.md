@@ -138,7 +138,7 @@ The phone and web client are display-only. BLE reception, event storage, explain
 | `main` | Team | Production stable, integrated deliverables & LaTeX reports | **STABLE**  |
 | `feat/firmware-layer1` | `@RupeshKadel` | ESP32-S3 physical firmware, MPU6050 I2C driver & on-device TFLite Micro | **NOT STARTED / 0%**  |
 | `feat/enclosure-cad` | `@SankalpaLamsal` | Parametric 3D CAD modeling, TPU 95A slicer tuning & physical print | **NOT STARTED / 0%**  |
-| `feat/gateway-dashboard` | `@SoniaThapa` | Mobile display client UI & live gateway frontend | **NOT STARTED / 0%**  |
+| `feat/gateway-dashboard` | `@SoniaThapa129` | Mobile display client UI & live gateway frontend | **NOT STARTED / 0%**  |
 | `feat/training-pipeline` | `@AaradhyaDT` | SisFall raw ingestion, CNN architecture, and TFLite model quantizer | **MERGED**  |
 | `feat/gateway-shap` | `@AaradhyaDT` | BLE receiver, wire format parser, SHAP feature attribution & PDF report | **MERGED**  |
 
@@ -240,6 +240,8 @@ SPARK/
 ---
 
 ##  Development & Tooling
+
+New maintainers and AI coding agents: start with **[`SETUP.md`](SETUP.md)** for step-by-step installation, verification, and role-specific tooling instructions.
 
 This project uses [`uv`](https://github.com/astral-sh/uv) for fast, deterministic Python environment management and linting.
 
