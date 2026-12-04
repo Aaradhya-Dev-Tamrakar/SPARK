@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPARK — Signal Pattern Analysis &amp; Real-time Kinetics</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    a.btn {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a.btn:hover { text-decoration: underline; }
+    .arch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .arch h2 { margin-top: 0; font-size: 18px; }
+    .arch ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">KEC / IOE / TU Major Project</span>
+      <h1>SPARK</h1>
+      <p class="subtitle">Signal Pattern Analysis &amp; Real-time Kinetics — Two-Layer Gated Edge-AI Fall Detection &amp; Explainable Clinical Telemetry</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Maintainer Setup</h2>
+        <p>Step-by-step installation for Python (<code>uv</code>), ESP-IDF firmware, Fusion 360 CAD, LaTeX reports, and AI coding agents.</p>
+        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/blob/main/SETUP.md">Open SETUP.md &rarr;</a>
+      </div>
+      <div class="card">
+        <h2>Team Onboarding</h2>
+        <p>Role-specific quick-start guides for Aaradhya (ML/Gateway), Rupesh (Firmware), Sankalpa (CAD), and Sonia (Layer 3 UI &amp; Cohort).</p>
+        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/tree/main/docs/team_briefings">Open Team Briefings &rarr;</a>
+      </div>
+      <div class="card">
+        <h2>Sample Clinical Report</h2>
+        <p>Preview a generated one-page explainable clinical fall incident dossier produced by the SPARK gateway pipeline.</p>
+        <a class="btn" href="reports/sample_clinical_report.html">View Sample Report &rarr;</a>
+      </div>
+      <div class="card">
+        <h2>Thesis &amp; Architecture</h2>
+        <p>Read the mid-defense and final-defense thesis drafts, BLE wire format specification, and Nepal cohort protocol.</p>
+        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/blob/main/docs/THESIS_REPORTS.md">Open Thesis Index &rarr;</a>
+      </div>
+    </section>
+
+    <section class="arch">
+      <h2>Three-Layer System Architecture</h2>
+      <ul>
+        <li><strong>Layer 1 &amp; 2 (Wearable Node — ESP32-S3 + MPU6050):</strong> Pre-impact kinetic gate + 18.5 KB INT8 quantized 1D CNN on TFLite Micro, emitting compact BLE GATT events.</li>
+        <li><strong>Layer 2 (Local Gateway — Python):</strong> Async BLE/replay ingestion, local JSON archiving, gradient/peak feature attribution, and clinical HTML/PDF report generation.</li>
+        <li><strong>Layer 3 (Display Client — Web / Mobile):</strong> Read-only caregiver dashboard consuming local gateway REST endpoints over Wi-Fi.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Repository: <a href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK">Aaradhya-Dev-Tamrakar/SPARK</a> &middot; MIT License
+    </footer>
+  </div>
+</body>
+</html>
