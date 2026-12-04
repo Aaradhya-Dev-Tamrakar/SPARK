@@ -27,9 +27,8 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site/reports
+          mkdir -p _site
           cp -r docs/site/* _site/
-          cp data/gateway_events/sample_clinical_report.html _site/reports/sample_clinical_report.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
