@@ -153,7 +153,7 @@ Read [`docs/DATA_COLLECTION_PROTOCOL.md`](file:///f:/Aaradhya-Dev-Tamrakar/SPARK
 ## 8. GitHub Issue Assigned to You
 
 - **[Issue #5: Gateway / UI: Local Dashboard & Mobile Display Client Interface](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/5)**
-  - Assignee: `@Majorprj79043-Sonia`
+  - Assignee: `@SoniaThapa129`
   - Branch: `feat/layer3-display-client-#5`
 
 ---

@@ -71,19 +71,19 @@ Before writing code, inspect the machine's environment and automatically install
    - For Claude Code / Cursor users:
      Read and follow `.gemini/skills/github-workflow/SKILL.md` as the authoritative Git SOP.
 
-4. **Configure Sonia's Git & GitHub Identity (`Majorprj79043-Sonia` / `majorprj79043@gmail.com`):**
+4. **Configure Sonia's Git & GitHub Identity (`SoniaThapa129` / `thapasonia129@gmail.com`):**
    Configure local and global git config for Sonia's authorized account:
    ```powershell
-   git config --global user.name "Majorprj79043-Sonia"
-   git config --global user.email "majorprj79043@gmail.com"
-   git config user.name "Majorprj79043-Sonia"
-   git config user.email "majorprj79043@gmail.com"
+   git config --global user.name "SoniaThapa129"
+   git config --global user.email "thapasonia129@gmail.com"
+   git config user.name "SoniaThapa129"
+   git config user.email "thapasonia129@gmail.com"
    ```
    Check GitHub CLI authentication status:
    ```powershell
    gh auth status
    ```
-   If not authenticated as `Majorprj79043-Sonia`, run `gh auth login` (or prompt Sonia to complete the one-time browser login with `majorprj79043@gmail.com`).
+   If not authenticated as `SoniaThapa129`, run `gh auth login` (or prompt Sonia to complete the one-time browser login with `thapasonia129@gmail.com`).
 
 5. **Branch Off for Issue #5 (`https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/5`):**
    Follow `github-workflow` branch isolation rules:
