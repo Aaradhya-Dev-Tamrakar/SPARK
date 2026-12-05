@@ -17,6 +17,7 @@ Apply this lightweight evidence standard to project decisions, reports, issue up
 ## SPARK Pull Request Merge Policy
 
 - Pull requests authored by repository maintainer AaradhyaDT may be merged directly after local verification passes and all required remote CI checks pass. Peer review is not a merge prerequisite for these maintainer PRs.
+- Never add `Co-Authored-By` trailers, "Generated with Claude Code" lines, or other AI/assistant attribution to commits, PR bodies, issues, or comments.
 - Use squash merge and delete the source branch after merging. This SPARK-specific policy takes precedence over generic peer-review defaults in shared workflow skills. It does not change review expectations for other repositories or for PRs authored by other contributors.
 
 Current priorities are measured component packaging, reliable dual-node acquisition and synchronization, real embedded inference, and integrated evaluation. Custom attachment mechanisms and product styling should support these milestones. Use brainstorm's evidence policy as methodological reference; SPARK records must stand on their own evidence and contain no private tooling context.
