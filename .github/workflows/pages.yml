@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/site/**"
+      - "dev_logs/design-assets/enclosure_shared_core_arm_waist_adapters.png"
       - "scripts/build_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
