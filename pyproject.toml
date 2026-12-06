@@ -40,6 +40,9 @@ dev = [
     "nbformat>=5.9.0",
 ]
 
+[project.scripts]
+spark = "gateway.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["gateway*", "training*", "tools*"]
