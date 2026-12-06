@@ -1,148 +1,636 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPARK — Signal Pattern Analysis &amp; Real-time Kinetics</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0f4c81;
-      --accent-soft: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-    .card p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    a.btn {
-      display: inline-block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a.btn:hover { text-decoration: underline; }
-    .arch {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 32px;
-    }
-    .arch h2 { margin-top: 0; font-size: 18px; }
-    .arch ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
-    footer {
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARK — Signal Pattern Analysis &amp; Real-time Kinetics</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3E.p{fill:%230f2744}.a{fill:%230284c7}@media(prefers-color-scheme:dark){.p{fill:%23e2e8f0}.a{fill:%2338bdf8}}%3C/style%3E%3Cpath class='p' d='M 20 50 A 30 30 0 0 1 50 20 L 50 10 A 40 40 0 0 0 10 50 Z'/%3E%3Cpath class='p' d='M 80 50 A 30 30 0 0 1 50 80 L 50 90 A 40 40 0 0 0 90 50 Z'/%3E%3Cpath class='a' d='M 50 18 L 59 41 L 82 50 L 59 59 L 50 82 L 41 59 L 18 50 L 41 41 Z'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg-canvas: #f8f7f4;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1efe9;
+            --bg-code: #141820;
+            --text-primary: #141820;
+            --text-secondary: #4a5568;
+            --text-muted: #64748b;
+            --text-code: #e2e8f0;
+            --border-subtle: #e2dfd7;
+            --border-strong: #cbd5e1;
+            --accent: #0f4c81;
+            --accent-hover: #0b3a63;
+            --accent-soft: #eff6ff;
+            --ok: #15803d;
+            --ok-soft: #dcfce7;
+            --shadow-sm: 0 1px 2px rgba(20, 24, 32, 0.05);
+            --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.07);
+            --radius: 12px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            --brand-primary: #0f2744;
+            --brand-accent: #0284c7;
+        }
+
+        html[data-theme="obsidian"] {
+            color-scheme: dark;
+            --bg-canvas: #0d1117;
+            --bg-surface: #161b22;
+            --bg-subtle: #1f2630;
+            --bg-code: #090d12;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-code: #e2e8f0;
+            --border-subtle: #2b3440;
+            --border-strong: #3b4656;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --ok: #4ade80;
+            --ok-soft: rgba(74, 222, 128, 0.14);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+            --brand-primary: #e2e8f0;
+            --brand-accent: #38bdf8;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 24px 20px 64px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0 28px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand-emblem-svg {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+            transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+
+        .brand:hover .brand-emblem-svg,
+        .brand:focus-visible .brand-emblem-svg {
+            transform: rotate(45deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-emblem-svg { transition: none; }
+        }
+
+        .topbar-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:hover { background: var(--bg-subtle); }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+        html[data-theme="obsidian"] .btn-primary { color: #090d12; }
+        .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+        .btn-subtle {
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            border-color: var(--border-subtle);
+        }
+
+        .hero {
+            padding: 40px 0 32px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-copy {
+            margin: 0;
+            max-width: 70ch;
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            margin-top: 12px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .card-header p {
+            margin: 4px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .detected-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--ok-soft);
+            color: var(--ok);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tab-group {
+            display: inline-flex;
+            padding: 4px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            gap: 4px;
+        }
+
+        .os-tab, .mode-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 0;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.87rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .os-tab.active, .mode-tab.active {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cmd-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-code);
+            color: var(--text-code);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            overflow-x: auto;
+        }
+
+        .cmd-box code {
+            white-space: pre;
+            flex: 1;
+        }
+
+        .copy-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover { background: #334155; }
+        .copy-btn[data-copied="true"] {
+            border-color: #16a34a;
+            background: #14532d;
+            color: #dcfce7;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-links {
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .meta-links a, .card-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .meta-links a:hover, .card-link:hover { text-decoration: underline; }
+
+        details.disclosure {
+            margin-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 14px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        details.disclosure summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .tier-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tier-card h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .tier-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        footer {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">KEC / IOE / TU Major Project</span>
-      <h1>SPARK</h1>
-      <p class="subtitle">Signal Pattern Analysis &amp; Real-time Kinetics — Two-Layer Gated Edge-AI Fall Detection &amp; Explainable Clinical Telemetry</p>
-    </header>
+    <div class="container">
+        <header class="topbar">
+            <a class="brand" href="./index.html" aria-label="SPARK Home">
+                <svg class="brand-emblem-svg" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M 20 50 A 30 30 0 0 1 50 20 L 50 10 A 40 40 0 0 0 10 50 Z" fill="var(--brand-primary)"/>
+                    <path d="M 80 50 A 30 30 0 0 1 50 80 L 50 90 A 40 40 0 0 0 90 50 Z" fill="var(--brand-primary)"/>
+                    <path d="M 50 18 L 59 41 L 82 50 L 59 59 L 50 82 L 41 59 L 18 50 L 41 41 Z" fill="var(--brand-accent)"/>
+                </svg>
+                <span>SPARK</span>
+            </a>
+            <div class="topbar-actions">
+                <button type="button" class="btn btn-subtle" id="theme-toggle-btn">Obsidian Mode</button>
+                <a class="btn btn-subtle" href="https://github.com/AaradhyaDT/SPARK" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </header>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Maintainer Setup</h2>
-        <p>Step-by-step installation for Python (<code>uv</code>), ESP-IDF firmware, Fusion 360 CAD, LaTeX reports, and AI coding agents.</p>
-        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/blob/main/SETUP.md">Open SETUP.md &rarr;</a>
-      </div>
-      <div class="card">
-        <h2>Team Onboarding</h2>
-        <p>Role-specific quick-start guides for Aaradhya (ML/Gateway), Rupesh (Firmware), Sankalpa (CAD), and Sonia (Layer 3 UI &amp; Cohort).</p>
-        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/tree/main/docs/team_briefings">Open Team Briefings &rarr;</a>
-      </div>
-      <div class="card">
-        <h2>BLE Wire Format &amp; Protocol</h2>
-        <p>Inspect the locked BLE GATT notification payload schema and Nepal cohort 34-activity data collection protocol.</p>
-        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/blob/main/docs/WIRE_FORMAT_v1.md">Open WIRE_FORMAT_v1.md &rarr;</a>
-      </div>
-      <div class="card">
-        <h2>Thesis &amp; Architecture</h2>
-        <p>Read the mid-defense and final-defense thesis drafts, BLE wire format specification, and Nepal cohort protocol.</p>
-        <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK/blob/main/docs/THESIS_REPORTS.md">Open Thesis Index &rarr;</a>
-      </div>
-    </section>
+        <section class="hero">
+            <span class="eyebrow">KEC &middot; IOE &middot; TU Major Project &mdash; Two-Layer Edge-AI</span>
+            <h1>Signal Pattern Analysis &amp; Real-time Kinetics.</h1>
+            <p class="hero-copy">
+                A two-layer gated fall detection and explainable clinical telemetry architecture combining an ESP32-S3 + MPU6050 dorsal wrist node, a local Python BLE/Serial/Replay gateway, and ReportLab/HTML incident reporting. Offline SisFall results and host-testable SIL software are active; physical wrist-worn and cohort validation remain pending.
+            </p>
+            <div class="hero-ctas">
+                <a class="btn btn-primary" href="#installer-heading">Install Gateway CLI</a>
+                <a class="btn" href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Maintainer Setup</a>
+                <a class="btn" href="https://github.com/AaradhyaDT/SPARK/tree/main/docs/team_briefings" target="_blank" rel="noopener noreferrer">Team Briefings</a>
+            </div>
+        </section>
 
-    <section class="arch">
-      <h2>Three-Layer System Architecture</h2>
-      <ul>
-        <li><strong>Layer 1 &amp; 2 (Wearable Node — ESP32-S3 + MPU6050):</strong> Pre-impact kinetic gate + 18.5 KB INT8 quantized 1D CNN on TFLite Micro, emitting compact BLE GATT events.</li>
-        <li><strong>Layer 2 (Local Gateway — Python):</strong> Async BLE/replay ingestion, local JSON archiving, gradient/peak feature attribution, and clinical HTML/PDF report generation.</li>
-        <li><strong>Layer 3 (Display Client — Web / Mobile):</strong> Read-only caregiver dashboard consuming local gateway REST endpoints over Wi-Fi.</li>
-      </ul>
-    </section>
+        <section class="card" aria-labelledby="installer-heading">
+            <div class="card-header">
+                <div>
+                    <h2 id="installer-heading">Gateway &amp; Replay CLI Installer</h2>
+                    <p>Installs Python 3.11+ and the <code>spark</code> CLI in an isolated <code>uv</code> tool environment for immediate gateway replay, REST server, and report evaluation.</p>
+                </div>
+                <span class="detected-pill" id="os-detected-badge">Detected: Windows</span>
+            </div>
 
-    <footer>
-      Repository: <a href="https://github.com/Aaradhya-Dev-Tamrakar/SPARK">Aaradhya-Dev-Tamrakar/SPARK</a> &middot; MIT License
-    </footer>
-  </div>
+            <div class="controls-row">
+                <div class="tab-group" role="tablist" aria-label="Operating system">
+                    <button type="button" class="os-tab active" role="tab" id="os-tab-windows" data-os="windows" aria-selected="true">Windows</button>
+                    <button type="button" class="os-tab" role="tab" id="os-tab-macos" data-os="macos" aria-selected="false">macOS</button>
+                    <button type="button" class="os-tab" role="tab" id="os-tab-linux" data-os="linux" aria-selected="false">Linux</button>
+                </div>
+
+                <div class="tab-group" role="group" aria-label="Installation tier">
+                    <button type="button" class="mode-tab active" id="mode-core" data-mode="core" aria-pressed="true">Core (Gateway &amp; Reports)</button>
+                    <button type="button" class="mode-tab" id="mode-ml" data-mode="ml" aria-pressed="false">ML Stack (TensorFlow + SHAP)</button>
+                </div>
+            </div>
+
+            <div class="cmd-box">
+                <code id="install-command">irm https://aaradhyadt.github.io/SPARK/install.ps1 | iex</code>
+                <button type="button" class="copy-btn" id="copy-install-cmd">Copy</button>
+            </div>
+
+            <div class="meta-row">
+                <span id="mode-summary">Core tier: BLE/Serial/Replay gateway, wire-format parser, ReportLab PDF &amp; HTML reports, and REST dashboard server.</span>
+                <div class="meta-links">
+                    <a id="inspect-ps1-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/site/install.ps1" target="_blank" rel="noopener noreferrer">Inspect install.ps1</a>
+                    <a id="inspect-sh-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/site/install.sh" target="_blank" rel="noopener noreferrer">Inspect install.sh</a>
+                </div>
+            </div>
+
+            <details class="disclosure">
+                <summary>What this command does &amp; local contributor checkout</summary>
+                <p>
+                    The remote bootstrapper checks for Astral <code>uv</code> (installing it only if missing), installs <code>spark</code> from the GitHub HTTPS archive, and exposes <code>spark</code> on your <code>PATH</code>. Test locally with <code>spark status</code>, <code>spark gateway --mode replay</code>, or <code>spark server</code>.
+                </p>
+                <p>
+                    Working on firmware, CAD, training, or tests? Clone the repository and run <code>install.bat --dev</code> (Windows) or <code>./install.sh --dev</code> (macOS/Linux), or inspect <a href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">SETUP.md</a>.
+                </p>
+            </details>
+        </section>
+
+        <section class="tier-grid" aria-label="Three-layer system architecture and documentation">
+            <article class="tier-card">
+                <h3>1. Layer 1 &amp; 2 Wearable Node</h3>
+                <p>ESP32-S3 WROOM-1 + MPU6050 inside a two-zone TPU 95A dorsal bracer. Designed around a pre-impact kinetic gate, INT8 1D CNN classifier, and locked BLE GATT wire contract.</p>
+                <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/WIRE_FORMAT_v1.md" target="_blank" rel="noopener noreferrer">Open WIRE_FORMAT_v1.md &rarr;</a>
+            </article>
+            <article class="tier-card">
+                <h3>2. Layer 2 Gateway &amp; Reports</h3>
+                <p>Async BLE, Serial, and Replay ingestion with local JSON event logging, peak-feature or waveform attribution, and standalone clinical HTML &amp; ReportLab PDF generation.</p>
+                <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Open SETUP.md &rarr;</a>
+            </article>
+            <article class="tier-card">
+                <h3>3. Layer 3 Display &amp; Thesis</h3>
+                <p>Read-only caregiver dashboard consuming local gateway REST endpoints alongside mid-defense and final-defense LaTeX drafts and Nepal 34-activity cohort protocols.</p>
+                <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/THESIS_REPORTS.md" target="_blank" rel="noopener noreferrer">Open Thesis Index &rarr;</a>
+            </article>
+        </section>
+
+        <footer>
+            <span>SPARK &middot; Kathmandu Engineering College (IOE / TU) &middot; MIT License</span>
+            <span>Offline SisFall &amp; host-testable SIL software; physical wrist-worn &amp; cohort evaluation pending.</span>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const DEFAULT_PORTAL_BASE = "https://aaradhyadt.github.io/SPARK";
+            const OS_LABELS = {
+                windows: "Windows",
+                macos: "macOS",
+                linux: "Linux",
+            };
+            const MODE_DESCRIPTIONS = {
+                core: "Core tier: BLE/Serial/Replay gateway, wire-format parser, ReportLab PDF & HTML reports, and REST dashboard server.",
+                ml: "ML Stack tier: adds TensorFlow, XGBoost, and SHAP for training pipelines and model-backed waveform attribution.",
+            };
+
+            function resolvePortalBase() {
+                if (window.location && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+                    const cleanPath = window.location.pathname.replace(/\/(?:index\.html)?$/, "");
+                    return (window.location.origin + cleanPath).replace(/\/+$/, "");
+                }
+                return DEFAULT_PORTAL_BASE;
+            }
+
+            function detectOs() {
+                const raw = (
+                    (navigator.userAgentData && navigator.userAgentData.platform) ||
+                    navigator.platform ||
+                    navigator.userAgent ||
+                    ""
+                ).toLowerCase();
+                if (raw.includes("win")) return "windows";
+                if (raw.includes("mac") || raw.includes("darwin") || raw.includes("iphone") || raw.includes("ipad")) return "macos";
+                return "linux";
+            }
+
+            function buildInstallCommand(osKey, modeKey) {
+                const base = resolvePortalBase();
+                if (osKey === "windows") {
+                    const psUrl = `${base}/install.ps1`;
+                    if (modeKey === "ml") {
+                        return `$env:SPARK_MODE='ml'; irm ${psUrl} | iex`;
+                    }
+                    return `irm ${psUrl} | iex`;
+                }
+                const shUrl = `${base}/install.sh`;
+                if (modeKey === "ml") {
+                    return `curl -LsSf ${shUrl} | SPARK_MODE=ml bash`;
+                }
+                return `curl -LsSf ${shUrl} | bash`;
+            }
+
+            const detectedOs = detectOs();
+            let activeOs = detectedOs;
+            let activeMode = "core";
+
+            const osTabs = document.querySelectorAll(".os-tab");
+            const modeTabs = document.querySelectorAll(".mode-tab");
+            const detectedBadge = document.getElementById("os-detected-badge");
+            const commandEl = document.getElementById("install-command");
+            const modeSummaryEl = document.getElementById("mode-summary");
+            const copyBtn = document.getElementById("copy-install-cmd");
+            const themeBtn = document.getElementById("theme-toggle-btn");
+
+            function renderPortal() {
+                if (detectedBadge) {
+                    detectedBadge.textContent = `Detected: ${OS_LABELS[detectedOs] || "Linux"}`;
+                }
+                osTabs.forEach((btn) => {
+                    const isActive = btn.dataset.os === activeOs;
+                    btn.classList.toggle("active", isActive);
+                    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+                });
+                modeTabs.forEach((btn) => {
+                    const isActive = btn.dataset.mode === activeMode;
+                    btn.classList.toggle("active", isActive);
+                    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+                });
+                if (commandEl) {
+                    commandEl.textContent = buildInstallCommand(activeOs, activeMode);
+                }
+                if (modeSummaryEl) {
+                    modeSummaryEl.textContent = MODE_DESCRIPTIONS[activeMode] || MODE_DESCRIPTIONS.core;
+                }
+                if (copyBtn) {
+                    copyBtn.dataset.copied = "false";
+                    copyBtn.textContent = "Copy";
+                }
+            }
+
+            osTabs.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeOs = btn.dataset.os || "linux";
+                    renderPortal();
+                });
+            });
+
+            modeTabs.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeMode = btn.dataset.mode || "core";
+                    renderPortal();
+                });
+            });
+
+            if (copyBtn) {
+                copyBtn.addEventListener("click", async () => {
+                    const text = commandEl ? commandEl.textContent : "";
+                    if (!text) return;
+                    try {
+                        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                            await navigator.clipboard.writeText(text);
+                        } else {
+                            const area = document.createElement("textarea");
+                            area.value = text;
+                            area.setAttribute("readonly", "");
+                            area.style.position = "absolute";
+                            area.style.left = "-9999px";
+                            document.body.appendChild(area);
+                            area.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(area);
+                        }
+                        copyBtn.dataset.copied = "true";
+                        copyBtn.textContent = "Copied";
+                    } catch (_err) {
+                        copyBtn.dataset.copied = "false";
+                        copyBtn.textContent = "Copy failed";
+                    }
+                });
+            }
+
+            if (themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    const current = document.documentElement.getAttribute("data-theme") === "obsidian" ? "obsidian" : "paper";
+                    const next = current === "obsidian" ? "paper" : "obsidian";
+                    document.documentElement.setAttribute("data-theme", next);
+                    themeBtn.textContent = next === "obsidian" ? "Paper Mode" : "Obsidian Mode";
+                });
+            }
+
+            renderPortal();
+        })();
+    </script>
 </body>
 </html>

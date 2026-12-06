@@ -40,6 +40,9 @@ dev = [
     "nbformat>=5.9.0",
 ]
 
+[project.scripts]
+spark = "gateway.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["gateway*", "training*", "tools*"]
@@ -84,3 +87,8 @@ testpaths = ["tests", "gateway", "training"]
 pythonpath = ["."]
 python_files = ["test_*.py", "*_test.py"]
 python_functions = ["test_*"]
+filterwarnings = [
+    "ignore:__array__ implementation doesn't accept a copy keyword:DeprecationWarning:keras\\.src\\.backend\\.tensorflow\\.core",
+    "ignore:Statistics for quantized inputs were expected, but not specified:UserWarning:tensorflow\\.lite\\.python\\.convert",
+    "ignore:.*tf\\.lite\\.Interpreter is deprecated:UserWarning:tensorflow\\.lite\\.python\\.interpreter",
+]
