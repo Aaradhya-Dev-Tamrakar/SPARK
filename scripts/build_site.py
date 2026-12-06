@@ -9,6 +9,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = REPO_ROOT / "docs" / "site"
+DESIGN_SHEET_SRC = (
+    REPO_ROOT / "dev_logs" / "design-assets" / "enclosure_shared_core_arm_waist_adapters.png"
+)
 DEFAULT_OUT = REPO_ROOT / "dist" / "site"
 
 REQUIRED_SITE_FILES = ("index.html", "install.ps1", "install.sh")
@@ -46,6 +49,12 @@ def build_site(output_dir: Path | None = None) -> Path:
         if not src_file.is_file():
             raise FileNotFoundError(f"Required portal asset missing: {src_file}")
         shutil.copy2(src_file, target / filename)
+
+    if not DESIGN_SHEET_SRC.is_file():
+        raise FileNotFoundError(f"Required design sheet missing: {DESIGN_SHEET_SRC}")
+    assets_dir = target / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(DESIGN_SHEET_SRC, assets_dir / DESIGN_SHEET_SRC.name)
 
     # Disable Jekyll processing so .ps1/.sh/dot-assets serve verbatim on GitHub Pages.
     (target / ".nojekyll").write_text("", encoding="utf-8")

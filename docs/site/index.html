@@ -65,6 +65,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        button, input, select, textarea { font-family: inherit; }
+        code { font-family: var(--font-mono); }
+        p code, li code {
+            font-size: 0.86em;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+        }
+
         .container {
             max-width: 1020px;
             margin: 0 auto;
@@ -86,7 +96,7 @@
             align-items: center;
             gap: 10px;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
             font-size: 1rem;
             color: var(--text-primary);
             text-decoration: none;
@@ -180,7 +190,7 @@
         .hero-copy {
             margin: 0;
             max-width: 70ch;
-            font-size: 1.02rem;
+            font-size: 1.03rem;
             color: var(--text-secondary);
         }
 
@@ -207,6 +217,10 @@
             gap: 16px;
             flex-wrap: wrap;
             margin-bottom: 18px;
+        }
+
+        .card-header > div {
+            flex: 1 1 320px;
         }
 
         .card-header h2 {
@@ -377,6 +391,42 @@
             flex: 1;
         }
 
+        .design-figure {
+            margin: 0;
+        }
+
+        .design-figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: #ffffff;
+        }
+
+        .design-figure figcaption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .concept-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         footer {
             margin-top: 36px;
             padding-top: 18px;
@@ -464,6 +514,25 @@
                     Working on firmware, CAD, training, or tests? Clone the repository and run <code>install.bat --dev</code> (Windows) or <code>./install.sh --dev</code> (macOS/Linux), or inspect <a href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">SETUP.md</a>.
                 </p>
             </details>
+        </section>
+
+        <section class="card" aria-labelledby="concept-heading">
+            <div class="card-header">
+                <div>
+                    <h2 id="concept-heading">Wearable Hardware Concept Sheet</h2>
+                    <p>Dual-node common-core industrial design (wrist/arm + waist adapters) for paired data collection.</p>
+                </div>
+                <span class="concept-pill">Concept Only &middot; Unvalidated Fit</span>
+            </div>
+            <figure class="design-figure">
+                <a href="./assets/enclosure_shared_core_arm_waist_adapters.png" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/enclosure_shared_core_arm_waist_adapters.png" alt="SPARK Dual-Node Wearable Industrial Design Concept — Wrist/Arm and Waist Common Core Architectures" loading="lazy">
+                </a>
+                <figcaption>
+                    <span>TPU 95A common-core enclosure, M2.5 service lid, wrist cuff, and keyed belt/waistband adapters.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets" target="_blank" rel="noopener noreferrer">Browse CAD &amp; Design Assets &rarr;</a>
+                </figcaption>
+            </figure>
         </section>
 
         <section class="tier-grid" aria-label="Three-layer system architecture and documentation">

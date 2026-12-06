@@ -46,11 +46,14 @@ def test_build_site_bundles_required_files_and_validates_zero_cdn(tmp_path: Path
     assert (out_dir / "index.html").is_file()
     assert (out_dir / "install.ps1").is_file()
     assert (out_dir / "install.sh").is_file()
+    assert (out_dir / "assets" / "enclosure_shared_core_arm_waist_adapters.png").is_file()
     assert (out_dir / ".nojekyll").is_file()
 
     html_text = (out_dir / "index.html").read_text(encoding="utf-8")
     assert "AaradhyaDT/SPARK" in html_text
     assert "SPARK_MODE" in html_text
+    assert "./assets/enclosure_shared_core_arm_waist_adapters.png" in html_text
+    assert "button, input, select, textarea { font-family: inherit; }" in html_text
     assert "BiasAperture" not in html_text
 
 
