@@ -11,8 +11,8 @@ float ComputeMagnitudeG(const AccelSample& sample) {
 }
 
 void ThresholdGate::Reset() {
-    above_threshold_ = false;
-    above_threshold_since_ms_ = 0;
+    below_threshold_ = false;
+    below_threshold_since_ms_ = 0;
     last_peak_ms_ = 0;
     queued_ = false;
     has_seen_sample_ = false;
@@ -34,28 +34,23 @@ GateDecision ThresholdGate::Evaluate(const AccelSample& sample) {
         queued_ = false;
     }
 
+    // §2.5 step 3: if threshold exceeded -> queue window -> CNN inference.
+    // Fall impacts are brief spikes (typically <= 100 ms), so exceedance
+    // triggers immediately without requiring a >300 ms sustained hold.
     if (exceeds) {
-        if (!above_threshold_) {
-            above_threshold_ = true;
-            above_threshold_since_ms_ = sample.timestamp_ms;
-        }
+        below_threshold_ = false;
+        below_threshold_since_ms_ = sample.timestamp_ms;
         last_peak_ms_ = sample.timestamp_ms;
-
-        const uint32_t held_ms = sample.timestamp_ms - above_threshold_since_ms_;
-        if (held_ms > kDurationThresholdMs) {
-            queued_ = true;
-            return GateDecision::kTriggerCnn;
-        }
-        return GateDecision::kSkip;
+        queued_ = true;
+        return GateDecision::kTriggerCnn;
     }
 
-    // Below threshold: §2.5 step 2 condition ("magnitude < 2.5g for >300ms")
-    // resets the above-threshold hold clock. Note this is the *skip*
-    // condition's own duration check, distinct from the trigger's duration
-    // check above -- both use the same 300ms constant per the locked spec,
-    // which only names one duration value.
-    above_threshold_ = false;
-    above_threshold_since_ms_ = sample.timestamp_ms;
+    // §2.5 step 2: magnitude < 2.5g -> skip CNN on this sample; track how
+    // long magnitude has remained below threshold.
+    if (!below_threshold_) {
+        below_threshold_ = true;
+        below_threshold_since_ms_ = sample.timestamp_ms;
+    }
     return GateDecision::kSkip;
 }
 

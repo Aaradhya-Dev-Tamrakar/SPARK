@@ -38,18 +38,19 @@ struct AccelSample {
 };
 
 enum class GateDecision {
-    kSkip,       // below threshold or not yet held long enough -- don't run CNN
-    kTriggerCnn, // threshold exceeded for >300ms -- queue for Layer 2
+    kSkip,       // below threshold -- don't run CNN
+    kTriggerCnn, // threshold exceeded (>= 2.5g) -- queue for Layer 2
 };
 
 // sqrt(ax^2 + ay^2 + az^2). Exposed standalone since it's independently
 // testable and reused by both the gate and (eventually) SHAP feature prep.
 float ComputeMagnitudeG(const AccelSample& sample);
 
-// Stateful gate: tracks how long magnitude has stayed >= threshold, and
-// the queue-timeout clock. Call Evaluate() once per incoming sample in
-// timestamp order. Not thread-safe -- single-producer sample loop assumed
-// (matches the ESP32-S3 single sensor-read task).
+// Stateful gate: triggers on >= kMagnitudeThresholdG exceedance, tracks
+// sub-threshold duration (> kDurationThresholdMs skip window), and clears
+// the queue after kQueueTimeoutMs with no new peak. Call Evaluate() once
+// per incoming sample in timestamp order. Not thread-safe -- single-producer
+// sample loop assumed (matches the ESP32-S3 single sensor-read task).
 class ThresholdGate {
 public:
     ThresholdGate() = default;
@@ -57,16 +58,16 @@ public:
     // Feed one sample, get a decision. Pure state machine -- no I/O.
     GateDecision Evaluate(const AccelSample& sample);
 
-    // True from the sample that crosses kDurationThresholdMs held-above-
-    // threshold until Reset() or a timeout clears it. Exposed for testing
-    // the "queue" concept from §2.5 step 3 without needing a real queue.
+    // True from the sample that exceeds kMagnitudeThresholdG until Reset()
+    // or a kQueueTimeoutMs timeout clears it. Exposed for testing the "queue"
+    // concept from §2.5 step 3 without needing a real queue.
     bool IsQueued() const { return queued_; }
 
     void Reset();
 
 private:
-    bool above_threshold_ = false;
-    uint32_t above_threshold_since_ms_ = 0;
+    bool below_threshold_ = false;
+    uint32_t below_threshold_since_ms_ = 0;
     uint32_t last_peak_ms_ = 0;
     bool queued_ = false;
     bool has_seen_sample_ = false;

@@ -85,53 +85,34 @@ void TestGate_StaysBelowThreshold_NeverTriggers() {
     Check(!gate.IsQueued(), "Gate: not queued after sustained sub-threshold input");
 }
 
-void TestGate_ExceedsThreshold_ButBriefSpike_DoesNotTrigger() {
+void TestGate_ExceedsThreshold_BriefSpike_TriggersImmediately() {
     ThresholdGate gate;
-    // Single spike sample well above threshold, then drops -- held time is
-    // 0ms (only one sample seen), must not cross the >300ms duration gate.
+    // Single impact spike >= 2.5g triggers immediately per §2.5 step 3
+    // (real fall impacts are typically <= 100ms, never >300ms).
     AccelSample spike{3.0f, 0.0f, 0.0f, 1000};
-    Check(gate.Evaluate(spike) == GateDecision::kSkip,
-          "Gate: single instantaneous spike above threshold does not trigger "
-          "(no held duration yet)");
+    Check(gate.Evaluate(spike) == GateDecision::kTriggerCnn,
+          "Gate: single instantaneous spike >= 2.5g triggers CNN immediately");
+    Check(gate.IsQueued(), "Gate: queued flag set immediately on exceedance");
 }
 
-void TestGate_SustainedAboveThreshold_TriggersAfter300ms() {
+void TestGate_SubThresholdAfterSpike_SkipsWithoutClearingQueueBeforeTimeout() {
     ThresholdGate gate;
-    // 3.0g held from t=0 to t=400ms in 50ms steps -- should cross the
-    // 300ms duration gate partway through and trigger.
-    auto series = MakeConstantMagnitudeSeries(3.0f, 0, 50, 9);  // 0..400ms
-    GateDecision last_decision = GateDecision::kSkip;
-    uint32_t trigger_at_ms = 0;
-    for (const auto& sample : series) {
-        last_decision = gate.Evaluate(sample);
-        if (last_decision == GateDecision::kTriggerCnn) {
-            trigger_at_ms = sample.timestamp_ms;
-            break;
-        }
+    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 0}) == GateDecision::kTriggerCnn,
+          "Gate: initial impact spike triggers CNN");
+    for (uint32_t t = 50; t <= 400; t += 50) {
+        Check(gate.Evaluate(AccelSample{1.0f, 0, 0, t}) == GateDecision::kSkip,
+              "Gate: sub-threshold samples (<2.5g) skip CNN");
     }
-    Check(last_decision == GateDecision::kTriggerCnn,
-          "Gate: 3.0g sustained past 300ms eventually triggers CNN");
-    Check(trigger_at_ms > 300,
-          "Gate: trigger timestamp occurs strictly after the 300ms duration mark");
-    Check(gate.IsQueued(), "Gate: queued flag set after trigger");
+    Check(gate.IsQueued(),
+          "Gate: queue stays active within 10s timeout after spike");
 }
 
-void TestGate_DropBelowThreshold_ResetsHoldClock() {
+void TestGate_ExactThreshold_TriggersImmediately() {
     ThresholdGate gate;
-    // 3.0g for 200ms (not enough to trigger), drop to 1.0g for one sample,
-    // then 3.0g again for 200ms more -- total *would* exceed 300ms if the
-    // clock weren't reset, but per §2.5 dropping below threshold should
-    // reset the hold timer.
-    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 0}) == GateDecision::kSkip, "pre-check A");
-    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 200}) == GateDecision::kSkip, "pre-check B");
-    Check(gate.Evaluate(AccelSample{1.0f, 0, 0, 250}) == GateDecision::kSkip,
-          "Gate: drop below threshold mid-hold does not trigger");
-    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 300}) == GateDecision::kSkip,
-          "Gate: hold clock reset after drop -- re-crossing threshold does not "
-          "immediately trigger");
-    auto decision = gate.Evaluate(AccelSample{3.0f, 0, 0, 700});  // 400ms after reset-cross
-    Check(decision == GateDecision::kTriggerCnn,
-          "Gate: after reset, a fresh >300ms hold does trigger");
+    AccelSample exact{2.5f, 0.0f, 0.0f, 100};
+    Check(gate.Evaluate(exact) == GateDecision::kTriggerCnn,
+          "Gate: magnitude == 2.5g triggers CNN");
+    Check(gate.IsQueued(), "Gate: queued flag set at exact threshold");
 }
 
 void TestGate_QueueTimeout_ClearsAfter10s() {
@@ -174,10 +155,12 @@ void TestGate_Reset_ClearsAllState() {
     gate.Reset();
     Check(!gate.IsQueued(), "Gate: Reset() clears queued state");
 
-    // After reset, gate should behave like a fresh instance -- a single
-    // spike shouldn't trigger immediately.
-    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 0}) == GateDecision::kSkip,
-          "Gate: post-Reset() behaves like fresh instance (no immediate trigger)");
+    // After reset, gate should behave like a fresh instance -- sub-threshold
+    // skips and an exceedance spike triggers immediately.
+    Check(gate.Evaluate(AccelSample{1.0f, 0, 0, 0}) == GateDecision::kSkip,
+          "Gate: post-Reset() sub-threshold input skips");
+    Check(gate.Evaluate(AccelSample{3.0f, 0, 0, 50}) == GateDecision::kTriggerCnn,
+          "Gate: post-Reset() spike triggers immediately");
 }
 
 }  // namespace
@@ -185,9 +168,9 @@ void TestGate_Reset_ClearsAllState() {
 int main() {
     TestComputeMagnitudeG();
     TestGate_StaysBelowThreshold_NeverTriggers();
-    TestGate_ExceedsThreshold_ButBriefSpike_DoesNotTrigger();
-    TestGate_SustainedAboveThreshold_TriggersAfter300ms();
-    TestGate_DropBelowThreshold_ResetsHoldClock();
+    TestGate_ExceedsThreshold_BriefSpike_TriggersImmediately();
+    TestGate_SubThresholdAfterSpike_SkipsWithoutClearingQueueBeforeTimeout();
+    TestGate_ExactThreshold_TriggersImmediately();
     TestGate_QueueTimeout_ClearsAfter10s();
     TestGate_QueueTimeout_DoesNotClearBeforeTenSeconds();
     TestGate_Reset_ClearsAllState();
