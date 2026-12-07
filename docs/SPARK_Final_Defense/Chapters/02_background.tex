@@ -25,7 +25,7 @@ Explainability terminology also constrains the comparison. SHAP defines additive
 \hline
 Approach & Evidence in cited work & Design implication & SPARK status and boundary \\
 \hline
-Threshold rules & Low-complexity inertial algorithms; placement matters \cite{kangas2008comparison,bourke2008threshold} & Measure gate sensitivity and false alarms at the intended placement & Gate code exists; its 2.5 g / greater-than-300 ms behavior awaits event-level evaluation \\
+Threshold rules & Low-complexity inertial algorithms; placement matters \cite{kangas2008comparison,bourke2008threshold} & Measure gate sensitivity and false alarms at the intended placement & Gate code triggers on any 2.5 g exceedance; offline SisFall replay passes 97.4\% of fall trials and filters 71.2\% of ADL trials; wrist evaluation pending \\
 Public inertial benchmark & SisFall contains falls and daily activities from 38 people \cite{sucerquia2017sisfall} & Use grouped splits and disclose sensor placement and acted-fall limits & Offline 100 Hz, 200-sample, six-channel windows; wrist transfer remains unvalidated \\
 Embedded runtime & TFLite Micro targets constrained embedded inference \cite{david2021tensorflow} & Measure linked target memory, operators, and latency & Local model bytes are known; MCU inference remains a stub \\
 Hybrid gate plus CNN & Xu et al. send candidate windows to a server CNN \cite{xu2021fusion} & Report compute location and communication dependency explicitly & SPARK intends local inference, but has not demonstrated it on hardware \\

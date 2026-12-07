@@ -173,7 +173,7 @@ Follow Tasks 5–8 in [`RUPESH_FIRMWARE_PRE_HARDWARE_GUIDE.md`](file:///f:/Aarad
 | **Sampling Rate** | 200 Hz | 200 readings/sec × 6 axes = 1,200 values/sec |
 | **I2C Address** | `0x68` | MPU6050 default |
 | **I2C Pins** | SDA→GPIO 4, SCL→GPIO 5, INT→GPIO 6 | Locked in firmware and protocol docs |
-| **Layer 1 Threshold** | $\|a\| > 2.5g$ for > 300 ms | Triggers CNN inference |
+| **Layer 1 Threshold** | any sample with $\|a\| \ge 2.5g$ | Triggers CNN inference |
 | **Layer 2 Model Size** | 18.5 KB (INT8 quantized) | Fits easily in ESP32-S3 Flash |
 | **Tensor Arena** | 35–36.2 KB SRAM budget | TFLite Micro workspace for inference |
 | **Layer 2 Latency Target** | < 15 ms per inference | ESP32-S3 + esp-nn SIMD acceleration |
