@@ -24,7 +24,7 @@ flowchart TD
 
     subgraph REPO["SPARK Repository Architecture (f:\\Aaradhya-Dev-Tamrakar\\SPARK)"]
         R_DRV["firmware/main/drivers/mpu6050.cpp\nAdd WHO_AM_I check & LSB scaling"]
-        R_GATE["firmware/main/layer1/gate.cpp\nSustained |a| ≥ 2.5g for >300ms"]
+        R_GATE["firmware/main/layer1/gate.cpp\nTrigger on any |a| ≥ 2.5g sample"]
         R_CNN["firmware/main/models/spark_cnn_int8.h\n18.5 KB INT8 Model (100 Hz / 200 samples)"]
         R_OUT["firmware/main/comms/output.cpp\nsnprintf Wire Format v1 Payload"]
     end
@@ -263,6 +263,6 @@ Pipe the output to [`tools/record_cohort_data.py`](file:///f:/Aaradhya-Dev-Tamra
 | Component | Decision | Rationale |
 | :--- | :--- | :--- |
 | **I2C Driver** | Adopt Rupesh's `driver/i2c_master.h` implementation. | Avoids deprecated legacy v4 driver; registers are verified for 200 Hz / $\pm 8g$ / $\pm 500^\circ/\text{s}$. |
-| **Layer 1 Gate** | Reject scalar rest check ($|a| \le 0.5g$); retain sustained impact gate ($\ge 2.5g$, $>300\text{ ms}$). | Proper acceleration at rest on Earth is $1.0g$. Post-fall inactivity classification is delegated to Layer 2 INT8 CNN across the 2-second window. |
+| **Layer 1 Gate** | Reject scalar rest check ($|a| \le 0.5g$); retain impact gate: trigger on any sample $\ge 2.5g$ (a sustained $>300\text{ ms}$ hold rejected every SisFall fall; fixed in #48). | Proper acceleration at rest on Earth is $1.0g$. Post-fall inactivity classification is delegated to Layer 2 INT8 CNN across the 2-second window. |
 | **JSON Output** | Retain stack `snprintf` in `comms/output.cpp`. | Eliminates `<sstream>` C++ runtime flash overhead (~120 KB) and heap fragmentation on FreeRTOS. |
 | **Model Arena** | 35 KB static tensor arena in internal SRAM. | Accommodates 18.5 KB INT8 model weights and intermediate feature maps with 0 dynamic heap allocations. |

@@ -7,7 +7,7 @@ This repository contains **SPARK** (*Signal Pattern Analysis & Real-time Kinetic
 ## 1. Non-Negotiable Project Architecture & Constraints
 
 1. **Two-Layer Gated Fall Detection Pipeline**:
-   - **Layer 1 (Intended MCU Gate)**: Host-testable threshold code currently triggers at magnitude $\ge 2.5g$ held for $>300\text{ ms}$. This differs from the older short-spike prose and requires design review and recall evaluation before deployment; pre-impact timing is not measured.
+   - **Layer 1 (Intended MCU Gate)**: Host-testable threshold code triggers on any sample with magnitude $\ge 2.5g$ (fixed in #48; the earlier sustained $>300\text{ ms}$ hold passed no SisFall fall trial). Offline SisFall replay: 97.4% of fall trials pass, 71.2% of ADL trials are filtered. Wrist-placement recall and pre-impact timing are not measured.
    - **Layer 2 (Intended MCU Classifier)**: Existing training preprocessing uses **100 Hz, 200 samples, six channels (2 s)**. The planned logger uses 200 Hz; a 200 Hz three-second model would require 600 samples and new evaluation. `tflite/inference.cpp` remains a stub, not running TFLite Micro. Resolve unit scaling, window buffering, model generation, and thresholds before integration.
    - **Gateway (Laptop Compute)**: BLE receiver, local JSON storage, peak-feature explanation fallback, optional raw-window gradient-times-input attribution, and PDF reporting (`reportlab`). Gradient attribution is not exact SHAP; v1 events omit raw windows, so waveform attribution requires a separately validated input path.
    - **Mobile Phone Client**: **Display-only** local-network reader. **DO NOT** implement on-phone BLE drivers or mobile-native SHAP/PDF compilation.
