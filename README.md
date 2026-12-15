@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="docs/brand/spark-mark.svg" width="160" alt="SPARK logo: a figure tips from upright to flat inside two gate arcs, which light blue and then red">
+</p>
+
 # SPARK — Signal Pattern Analysis & Real-time Kinetics
+
+**[Project portal](https://aaradhyadt.github.io/SPARK/)**: what SPARK is for, and how to try the gateway without hardware.
 
 > **A Two-Layer Gated Edge-AI Fall Detection & Kinetic Pattern Recognition System with Explainable Telemetry**  
 > Major Project (8th Semester) — Department of Electronics & Computer Engineering, Kathmandu Engineering College (KEC), Institute of Engineering (IOE), Tribhuvan University, Nepal.  

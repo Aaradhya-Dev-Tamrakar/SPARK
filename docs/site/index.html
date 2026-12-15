@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SPARK — Signal Pattern Analysis &amp; Real-time Kinetics</title>
+    <meta name="description" content="SPARK is a student project to build a wrist wearable that detects falls among elderly people in Nepal and explains each alert to caregivers.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0.04' stop-color='%2394a3b8'/%3E%3Cstop offset='0.59' stop-color='%234b6387'/%3E%3C/linearGradient%3E%3Cg stroke='url(%23g)'%3E%3Cpath d='M3.5 18.4A66 66 0 0 1 73.8 63.6' stroke-width='7'/%3E%3Cpath d='M3.5 3.3A81 81 0 0 1 88.0 59.0' stroke-width='7'/%3E%3C/g%3E%3Cg stroke='%2394a3b8'%3E%3Cpath d='M11.0 64.0L11.0 49.0' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='11.0' cy='34.0' r='3.75' stroke-width='7.5'/%3E%3C/g%3E%3Cg stroke='%234b6387'%3E%3Cpath d='M25.1 69.9L35.7 59.3' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='46.4' cy='48.6' r='3.75' stroke-width='7.5'/%3E%3C/g%3E%3Cg stroke='%230284c7'%3E%3Cpath d='M31.0 84.0L46.0 84.0' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='61.0' cy='84.0' r='3.75' stroke-width='7.5'/%3E%3C/g%3E%3Cg stroke='%230284c7'%3E%3Cpath d='M76.2 73.7A66 66 0 0 1 76.2 94.3' stroke-width='7'/%3E%3C/g%3E%3Cg stroke='%23dc2626'%3E%3Cpath d='M91.0 71.3A81 81 0 0 1 91.0 96.7' stroke-width='7'/%3E%3C/g%3E%3C/svg%3E">
     <style>
         :root {
@@ -206,6 +207,9 @@
             font-size: 1.03rem;
             color: var(--text-secondary);
         }
+
+        .purpose-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+        .purpose-status { margin: 18px 0 0; color: var(--text-secondary); }
 
         .hero-ctas {
             display: flex;
@@ -477,15 +481,33 @@
 
         <section class="hero">
             <span class="eyebrow">KEC &middot; IOE &middot; TU Major Project &mdash; Two-Layer Edge-AI</span>
-            <h1>Signal Pattern Analysis &amp; Real-time Kinetics.</h1>
+            <h1>Detect the fall. Explain the alarm.</h1>
             <p class="hero-copy">
-                A two-layer gated fall detection and explainable clinical telemetry architecture combining an ESP32-S3 + MPU6050 dorsal wrist node, a local Python BLE/Serial/Replay gateway, and ReportLab/HTML incident reporting. Offline SisFall results and host-testable SIL software are active; physical wrist-worn and cohort validation remain pending.
+                SPARK (Signal Pattern Analysis &amp; Real-time Kinetics) is a student project to build a wrist wearable for elderly people in Nepal. It is designed to notice a fall and give caregivers a report showing what triggered the alert, not just that one happened.
+            </p>
+            <p class="hero-copy">
+                Two checks are designed to run on the device itself. <strong>Layer 1</strong> watches for a hard jolt of 2.5&nbsp;g or more. <strong>Layer 2</strong>, a small neural network, then judges whether the movement was really a fall.
             </p>
             <div class="hero-ctas">
-                <a class="btn btn-primary" href="#installer-heading">Install Gateway CLI</a>
+                <a class="btn btn-primary" href="#installer-heading">Try the Gateway</a>
                 <a class="btn" href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Maintainer Setup</a>
                 <a class="btn" href="https://github.com/AaradhyaDT/SPARK/tree/main/docs/team_briefings" target="_blank" rel="noopener noreferrer">Team Briefings</a>
             </div>
+        </section>
+
+        <section class="card" aria-labelledby="purpose-heading">
+            <div class="card-header">
+                <div>
+                    <h2 id="purpose-heading">Why this page exists</h2>
+                    <p>SPARK is a final-year engineering project. This page keeps it open for others to understand, run, and check.</p>
+                </div>
+            </div>
+            <ul class="purpose-list">
+                <li><strong>Understand it.</strong> See the problem, the approach, and the hardware concept without reading the thesis.</li>
+                <li><strong>Try it without the device.</strong> Install the gateway below and replay sample events to see the alerts and reports.</li>
+                <li><strong>Check the work.</strong> Follow links to the source, the protocol, and the thesis drafts.</li>
+            </ul>
+            <p class="purpose-status"><strong>Where it stands:</strong> the model has been evaluated offline on the public SisFall dataset. The wearable is not finished, and testing on the wrist and with volunteers is still to come, so SPARK is a research prototype, not a medical device.</p>
         </section>
 
         <section class="card" aria-labelledby="installer-heading">
@@ -553,19 +575,19 @@
             </figure>
         </section>
 
-        <section class="tier-grid" aria-label="Three-layer system architecture and documentation">
+        <section class="tier-grid" aria-label="System components and documentation">
             <article class="tier-card">
-                <h3>1. Layer 1 &amp; 2 Wearable Node</h3>
-                <p>ESP32-S3 WROOM-1 + MPU6050 inside a two-zone TPU 95A dorsal bracer. Designed around a pre-impact kinetic gate, INT8 1D CNN classifier, and locked BLE GATT wire contract.</p>
+                <h3>1. Wearable Node (Layers 1 &amp; 2)</h3>
+                <p>ESP32-S3 WROOM-1 + MPU6050 inside a two-zone TPU 95A dorsal bracer. Designed around a 2.5&nbsp;g acceleration gate, INT8 1D CNN classifier, and locked BLE GATT wire contract.</p>
                 <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/WIRE_FORMAT_v1.md" target="_blank" rel="noopener noreferrer">Open WIRE_FORMAT_v1.md &rarr;</a>
             </article>
             <article class="tier-card">
-                <h3>2. Layer 2 Gateway &amp; Reports</h3>
+                <h3>2. Gateway &amp; Reports</h3>
                 <p>Async BLE, Serial, and Replay ingestion with local JSON event logging, peak-feature or waveform attribution, and standalone clinical HTML &amp; ReportLab PDF generation.</p>
                 <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Open SETUP.md &rarr;</a>
             </article>
             <article class="tier-card">
-                <h3>3. Layer 3 Display &amp; Thesis</h3>
+                <h3>3. Display &amp; Thesis</h3>
                 <p>Read-only caregiver dashboard consuming local gateway REST endpoints alongside mid-defense and final-defense LaTeX drafts and Nepal 34-activity cohort protocols.</p>
                 <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/THESIS_REPORTS.md" target="_blank" rel="noopener noreferrer">Open Thesis Index &rarr;</a>
             </article>
