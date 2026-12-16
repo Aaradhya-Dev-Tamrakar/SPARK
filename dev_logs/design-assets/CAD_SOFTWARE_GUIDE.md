@@ -106,3 +106,5 @@ Flagged here for later — not modeling-software concerns, but relevant to the s
 
 ## Status
 **In progress.** No Fusion 360 file exists in this repo yet. Current step: practice part exercise (see `CAD_PRACTICE_PART_WALKTHROUGH.md`) — box → shell → fillet → STL export, rehearsing the four core commands before modeling DI-01's real two-zone geometry.
+
+**Update (December 16, 2026):** A first Fusion model, the v02 flat forearm carrier, was built with AI. It is stored in Fusion's cloud, with a [build script](shared-core-prototype-v02/forearm_carrier_fusion.py) in this repo. See the [Fusion + AI demo handoff](../chats/2026-12-16_FUSION-AI-CAD-DEMO_HANDOFF.md).
