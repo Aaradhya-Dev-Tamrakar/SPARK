@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/spark-mark.svg" width="160" alt="SPARK logo: a figure tips from upright to flat inside two gate arcs, which light blue and then red">
+  <img src="docs/brand/spark-mark-animated.svg" width="160" alt="SPARK logo: a figure tips from upright to flat inside two gate arcs, which light blue and then red">
 </p>
 
 # SPARK — Signal Pattern Analysis & Real-time Kinetics
@@ -150,8 +150,6 @@ The phone and web client are display-only. BLE reception, event storage, explain
 
 ---
 
----
-
 ##  Active Development Tracking & Remaining Works
 
 ###  Completed Work
@@ -187,6 +185,7 @@ SPARK/
 ├── AGENTS.md                     # Quick agent guidelines & command index
 ├── CLAUDE.md                     # Claude developer instructions
 ├── ANTIGRAVITY.md                # Google Antigravity & Gemini instructions
+├── SETUP.md                      # Step-by-step installation & role-specific tooling guide
 ├── sync.ps1                      # Local git workflow: auto-stage, commit, rebase-pull, push
 ├── README.md                     # Master project documentation
 │
@@ -227,15 +226,20 @@ SPARK/
 │   ├── README.md                 # SisFall setup & Nepal trial dataset instructions
 │   └── .gitkeep
 │
-├── docs/                         # Specifications & Academic Reports
-│   ├── CHANGELOG.md              # Project change log (v55)
+├── docs/                         # Specifications, Brand & Academic Reports
+│   ├── brand/                    # SPARK brand marks (spark-mark.svg, spark-mark-animated.svg)
+│   ├── site/                     # GitHub Pages portal (index.html, install scripts)
+│   ├── THESIS_REPORTS.md         # Index of mid-defense, final-defense, and proposal reports
+│   ├── CHANGELOG.md              # Project change log
 │   ├── DATA_COLLECTION_PROTOCOL.md # Nepal cohort human-subject trial protocol
 │   ├── WIRE_FORMAT_v1.md         # Locked BLE event protocol schema
 │   ├── SPARK_POST_BOARDS_MASTER_PLAN.md # Post-boards resumption roadmap & context archive
 │   ├── SPARK_research_board_merged.md   # 19-track deep-research evidence base
 │   ├── SPARK_Component_Order_Form.xlsx # Canonical hardware BOM procurement spreadsheet
 │   ├── SPARK_Presentation_Mid_Term_Defense_v6.pptx # Mid-term defense slide deck
-│   └── SPARK_Proposal/           # Complete LaTeX thesis proposal source
+│   ├── SPARK_Mid_Defense/        # Independent mid-defense progress report (LaTeX + PDF)
+│   ├── SPARK_Final_Defense/      # Final-defense thesis draft (LaTeX + PDF)
+│   └── SPARK_Proposal/           # Preserved LaTeX thesis proposal source
 │       └── ThesisReports/        # LaTeX report (thesis_report.tex, compiling to PDF)
 │
 └── dev_logs/                     # Engineering Journals & Design Assets
