@@ -1,0 +1,23 @@
+{
+  "part": "forearm_carrier_v02",
+  "source_ref": "dev_logs/chats/2026-12-16_FUSION-AI-CAD-DEMO_HANDOFF.md",
+  "evidence_status": "locally_checked_pending_print",
+  "solids": 1,
+  "faces": 40,
+  "bbox_mm": [94.0, 49.0, 5.7],
+  "bbox_tol_mm": 0.1,
+  "volume_mm3": 15359.357,
+  "volume_tol_pct": 0.5,
+  "negative_test_cases": [
+    {
+      "name": "slot_screw_collision_plate_w_60",
+      "overrides": ["plate_w=60"],
+      "expected_error_substring": "SLOT_SCREW_COLLISION"
+    },
+    {
+      "name": "curved_chord_and_gouge_curve_r_40",
+      "overrides": ["curve_r=40"],
+      "expected_error_substring": "CURVED_SLOT_GOUGE"
+    }
+  ]
+}
