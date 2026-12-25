@@ -53,7 +53,7 @@ The carriers and waistband clip are unchanged. Use the v02 files.
 | Check pass | Tree (auto) | 2 h 29 min | 72.54 g |
 | **Print file** | **Off** | **2 h 24 min** | **71.54 g** |
 
-With supports on, the slicer adds support only at the core's two USB openings, up to Z 12.8 mm. With supports off, their tops print as bridges: 22 mm over the programming ports and 10 mm over the charging port. The longest bridge in v02 was 12 mm. These are slicer estimates, not measured print times.
+With supports on, the slicer supports only the core: mainly its two USB openings, up to Z 12.8 mm, plus small patches in the dock sockets and screw holes underneath. With supports off, the USB opening tops print as bridges: 22 mm over the programming ports and 10 mm over the charging port. The longest bridge in v02 was 12 mm. These are slicer estimates, not measured print times.
 
 ## Before printing
 
