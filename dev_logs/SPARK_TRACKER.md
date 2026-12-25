@@ -13,6 +13,8 @@ Current phase labels and colors are listed in [Delivery Milestones](../README.md
 
 **Shared-core v03 draft (December 25, 2026, issue #63):** The core and wrist pod have a draft internal layout sized from typical retail listings, because the TP4056, ESP32-S3 and LiPo are larger than the earlier notes. It is collision-checked and sliced in software only. The MPU6050 pockets match the board measured on December 2. Measure the other modules before printing. See the [v03 handoff](design-assets/shared-core-prototype-v03/PROTOTYPE_HANDOFF.md) and the [session handoff and chat log](chats/2026-12-25_SHARED-CORE-V03-SESSION_HANDOFF.md).
 
+**Portal designs (December 25, 2026, issue #66):** The project portal now shows the design concept sheet (AI-generated), the v03 draft internal layout and the three v02 exploded views, labelled as unprinted draft CAD.
+
 **v66 change log (December 3, 2026 — Shared-Core PLA Fit Prototype, Issue #32):**
 
 - Added the shared-core packaging mock-up under [`shared-core-prototype-v01`](design-assets/shared-core-prototype-v01/), including CadQuery source, STEP/STL exports, assembled preview, and a one-plate Bambu Studio A1 Generic PLA project. See [`PROTOTYPE_HANDOFF.md`](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) for modeled screw interfaces and the print evidence boundary.

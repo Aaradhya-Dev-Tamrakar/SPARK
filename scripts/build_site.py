@@ -9,8 +9,13 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = REPO_ROOT / "docs" / "site"
-DESIGN_SHEET_SRC = (
-    REPO_ROOT / "dev_logs" / "design-assets" / "enclosure_shared_core_arm_waist_adapters.png"
+ASSET_DIR = REPO_ROOT / "dev_logs" / "design-assets"
+DESIGN_ASSETS = (
+    ASSET_DIR / "shared-core-prototype-v03" / "internal_layout.png",
+    ASSET_DIR / "shared-core-prototype-v02" / "preview_exploded.png",
+    ASSET_DIR / "shared-core-prototype-v02" / "preview_exploded_core.png",
+    ASSET_DIR / "shared-core-prototype-v02" / "preview_exploded_wrist.png",
+    ASSET_DIR / "enclosure_shared_core_arm_waist_adapters.png",
 )
 DEFAULT_OUT = REPO_ROOT / "dist" / "site"
 
@@ -50,11 +55,12 @@ def build_site(output_dir: Path | None = None) -> Path:
             raise FileNotFoundError(f"Required portal asset missing: {src_file}")
         shutil.copy2(src_file, target / filename)
 
-    if not DESIGN_SHEET_SRC.is_file():
-        raise FileNotFoundError(f"Required design sheet missing: {DESIGN_SHEET_SRC}")
     assets_dir = target / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(DESIGN_SHEET_SRC, assets_dir / DESIGN_SHEET_SRC.name)
+    for asset in DESIGN_ASSETS:
+        if not asset.is_file():
+            raise FileNotFoundError(f"Required design asset missing: {asset}")
+        shutil.copy2(asset, assets_dir / asset.name)
 
     # Disable Jekyll processing so .ps1/.sh/dot-assets serve verbatim on GitHub Pages.
     (target / ".nojekyll").write_text("", encoding="utf-8")
