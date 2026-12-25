@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from gateway import cli
-from scripts.build_site import build_site, validate_zero_cdn
+from scripts.build_site import DESIGN_ASSETS, build_site, validate_zero_cdn
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,13 +46,20 @@ def test_build_site_bundles_required_files_and_validates_zero_cdn(tmp_path: Path
     assert (out_dir / "index.html").is_file()
     assert (out_dir / "install.ps1").is_file()
     assert (out_dir / "install.sh").is_file()
-    assert (out_dir / "assets" / "enclosure_shared_core_arm_waist_adapters.png").is_file()
     assert (out_dir / ".nojekyll").is_file()
 
     html_text = (out_dir / "index.html").read_text(encoding="utf-8")
     assert "AaradhyaDT/SPARK" in html_text
     assert "SPARK_MODE" in html_text
-    assert "./assets/enclosure_shared_core_arm_waist_adapters.png" in html_text
+    pages_yml = (REPO_ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    for asset in DESIGN_ASSETS:
+        assert (out_dir / "assets" / asset.name).is_file()
+        assert f"./assets/{asset.name}" in html_text
+        # An image change must redeploy the portal.
+        assert asset.relative_to(REPO_ROOT).as_posix() in pages_yml
+    # And the other way round: every image the page points at must be in the bundle.
+    for name in re.findall(r'(?:src|href)="\./assets/([^"]+)"', html_text):
+        assert (out_dir / "assets" / name).is_file(), name
     assert "button, input, select, textarea { font-family: inherit; }" in html_text
     assert "BiasAperture" not in html_text
 

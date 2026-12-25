@@ -412,6 +412,10 @@
             margin: 0;
         }
 
+        .design-figure + .design-figure {
+            margin-top: 20px;
+        }
+
         .design-figure img {
             width: 100%;
             height: auto;
@@ -559,18 +563,54 @@
         <section class="card" aria-labelledby="concept-heading">
             <div class="card-header">
                 <div>
-                    <h2 id="concept-heading">Wearable Hardware Concept Sheet</h2>
-                    <p>Dual-node common-core industrial design (wrist/arm + waist adapters) for paired data collection.</p>
+                    <h2 id="concept-heading">Wearable Design &amp; Prototype CAD</h2>
+                    <p>A shared core that docks to forearm or waist carriers. On the arm, a separate wrist pod holds the motion sensor.</p>
                 </div>
-                <span class="concept-pill">Concept Only &middot; Unvalidated Fit</span>
+                <span class="concept-pill">Draft CAD &middot; Not Printed or Fitted</span>
             </div>
             <figure class="design-figure">
                 <a href="./assets/enclosure_shared_core_arm_waist_adapters.png" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/enclosure_shared_core_arm_waist_adapters.png" alt="SPARK Dual-Node Wearable Industrial Design Concept — Wrist/Arm and Waist Common Core Architectures" loading="lazy">
+                    <img src="./assets/enclosure_shared_core_arm_waist_adapters.png" width="1536" height="1024" alt="SPARK Dual-Node Wearable Industrial Design Concept — Wrist/Arm and Waist Common Core Architectures" loading="lazy">
                 </a>
                 <figcaption>
-                    <span>TPU 95A common-core enclosure, M2.5 service lid, wrist cuff, and keyed belt/waistband adapters.</span>
-                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets" target="_blank" rel="noopener noreferrer">Browse CAD &amp; Design Assets &rarr;</a>
+                    <span>Design concept sheet: a TPU 95A enclosure with wrist cuff and waistband adapters. An AI-generated concept image, not a photo or the current CAD; fit is unvalidated.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets" target="_blank" rel="noopener noreferrer">All design assets &rarr;</a>
+                </figcaption>
+            </figure>
+            <figure class="design-figure">
+                <a href="./assets/internal_layout.png" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/internal_layout.png" width="2800" height="1650" alt="v03 draft internal layout with lids removed: ESP32-S3, 1100 mAh battery, charger, 5 V boost, switch and sensor seat in the shared core, and the MPU6050 in the wrist pod" loading="lazy">
+                </a>
+                <figcaption>
+                    <span>v03 draft layout, checked for collisions in software. Of the modules, only the MPU6050 has been measured.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets/shared-core-prototype-v03" target="_blank" rel="noopener noreferrer">v03 CAD files &rarr;</a>
+                </figcaption>
+            </figure>
+            <figure class="design-figure">
+                <a href="./assets/preview_exploded.png" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/preview_exploded.png" width="2500" height="1350" alt="v02 exploded view: core lid, core and forearm carrier, the wrist sensor pod and its lid, and the belt, curved forearm and waistband carriers" loading="lazy">
+                </a>
+                <figcaption>
+                    <span>v02 exploded view. v03 keeps these carriers; its core, lids and wrist pod are newer than the ones shown.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets/shared-core-prototype-v02" target="_blank" rel="noopener noreferrer">v02 CAD files &rarr;</a>
+                </figcaption>
+            </figure>
+            <figure class="design-figure">
+                <a href="./assets/preview_exploded_core.png" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/preview_exploded_core.png" width="2800" height="1310" alt="v02 core exploded view: lid, four screws, MPU6050, ESP32-S3, TP4056 charger, 1100 mAh battery, 5 V boost, slide switch and base" loading="lazy">
+                </a>
+                <figcaption>
+                    <span>v02 core exploded view. v03 uses different sizes for the ESP32, charger and battery than those listed here.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets/shared-core-prototype-v02" target="_blank" rel="noopener noreferrer">v02 CAD files &rarr;</a>
+                </figcaption>
+            </figure>
+            <figure class="design-figure">
+                <a href="./assets/preview_exploded_wrist.png" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/preview_exploded_wrist.png" width="2000" height="1190" alt="v02 wrist pod exploded view: lid, four screws, MPU6050 board, four-wire harness and base" loading="lazy">
+                </a>
+                <figcaption>
+                    <span>v02 wrist pod exploded view. v03 adds two ribs to the lid and moves the wire exit to face the core. Board fit is judged from dimensions only, not tried in a printed part.</span>
+                    <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/tree/main/dev_logs/design-assets/shared-core-prototype-v02" target="_blank" rel="noopener noreferrer">v02 CAD files &rarr;</a>
                 </figcaption>
             </figure>
         </section>
@@ -578,7 +618,7 @@
         <section class="tier-grid" aria-label="System components and documentation">
             <article class="tier-card">
                 <h3>1. Wearable Node (Layers 1 &amp; 2)</h3>
-                <p>ESP32-S3 WROOM-1 + MPU6050 inside a two-zone TPU 95A dorsal bracer. Designed around a 2.5&nbsp;g acceleration gate, INT8 1D CNN classifier, and locked BLE GATT wire contract.</p>
+                <p>ESP32-S3 WROOM-1 + MPU6050 planned for a shared-core enclosure (draft CAD), with the arm node&rsquo;s sensor in a separate wrist pod. Designed around a 2.5&nbsp;g acceleration gate, INT8 1D CNN classifier, and locked BLE GATT wire contract.</p>
                 <a class="card-link" href="https://github.com/AaradhyaDT/SPARK/blob/main/docs/WIRE_FORMAT_v1.md" target="_blank" rel="noopener noreferrer">Open WIRE_FORMAT_v1.md &rarr;</a>
             </article>
             <article class="tier-card">

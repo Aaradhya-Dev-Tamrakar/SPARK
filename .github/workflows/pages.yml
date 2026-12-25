@@ -6,6 +6,10 @@ on:
     paths:
       - "docs/site/**"
       - "dev_logs/design-assets/enclosure_shared_core_arm_waist_adapters.png"
+      - "dev_logs/design-assets/shared-core-prototype-v02/preview_exploded.png"
+      - "dev_logs/design-assets/shared-core-prototype-v02/preview_exploded_core.png"
+      - "dev_logs/design-assets/shared-core-prototype-v02/preview_exploded_wrist.png"
+      - "dev_logs/design-assets/shared-core-prototype-v03/internal_layout.png"
       - "scripts/build_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
