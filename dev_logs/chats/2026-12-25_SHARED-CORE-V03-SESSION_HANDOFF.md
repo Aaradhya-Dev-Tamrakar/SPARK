@@ -9,7 +9,7 @@
 1. Rendered three exploded views of v02: the full set, the core with placeholder electronics, and the wrist pod.
 2. Compared the module sizes in the notes with retail listings. The TP4056, ESP32-S3 and LiPo are larger than v02 assumed.
 3. Drafted v03: a new internal layout for the core and wrist pod. The core is 76 × 88 × 17 mm.
-4. Added a combined assembly STEP and an A1 slice: Generic PLA, supports off, 2 h 24 min, 71.54 g (slicer estimates).
+4. Added a combined assembly STEP and an A1 slice: Generic PLA, supports off, 2 h 24 min, 71.53 g (slicer estimates).
 5. Self-reviewed and merged PR #64, then asked Sankalpa for a design review on issue #63.
 6. Closed issue #43 (v02), and deleted old branches and a stash whose content was already on `main`.
 
@@ -18,17 +18,16 @@
 The MPU6050 was already measured on December 2 at 15.57 × 20.15 mm ([Trial 01](../design-assets/di03-fit-coupon-v01/TRIAL_01_MEASUREMENTS.md)). v03 used a 16 × 21 mm listing size instead.
 
 - The claim that v02's wrist pocket is too short was wrong for this board. It fits.
-- The v03 pockets are about 1.0 to 1.5 mm too loose. **The CAD is not fixed yet.**
+- The first v03 pockets (`8c3cee6`) were about 1.0 to 1.5 mm too loose. They are now 16.3 × 20.5 mm, and the parts, assembly, slice and layout image were rebuilt.
 - The statement that no modules were available was too broad. At least one MPU6050 has been in hand since December 2. The repo has no measurements of the other modules.
 
 ## Open items, in order
 
-1. Return the v03 MPU6050 pockets to 16.3 × 20.5 mm, then re-export, re-slice and redraw the layout image.
-2. Get Sankalpa's layout review on issue #63.
-3. Get exact ESP32-S3, TP4056 and LiPo sizes from sellers before ordering, or measure them if they are in hand.
-4. Decide on [draft PR #60](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/pull/60), the v02 forearm carrier checks. v03 reuses that carrier.
-5. Record how the v01 print turned out on issue #32, then close it.
-6. Narrow issue #4 to the TPU version.
+1. Get Sankalpa's layout review on issue #63.
+2. Get exact ESP32-S3, TP4056 and LiPo sizes from sellers before ordering, or measure them if they are in hand.
+3. Decide on [draft PR #60](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/pull/60), the v02 forearm carrier checks. v03 reuses that carrier.
+4. Record how the v01 print turned out on issue #32, then close it.
+5. Narrow issue #4 to the TPU version.
 
 The [v03 handoff](../design-assets/shared-core-prototype-v03/PROTOTYPE_HANDOFF.md) lists the checks to make before printing.
 

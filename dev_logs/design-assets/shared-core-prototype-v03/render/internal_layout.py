@@ -131,7 +131,7 @@ B(-7, -2.8, 17.5, 21.7, 4.5, 6.5, CHIP, 0.4)
 B(-1.2, 1.2, 18, 20.5, 4.5, 5.4, CHIP)
 A["boost"] = (-5, 19.6, 6.5)
 # waist IMU 21 x 16 x 3.3
-B(4.7, 25.7, 24.5, 40.5, 3.5, 5.1, BLUE, 0.3)
+B(5.125, 25.275, 24.715, 40.285, 3.5, 5.1, BLUE, 0.3)
 B(13.5, 17.5, 30.5, 34.5, 5.1, 6, CHIP)
 for i in range(8):
     cyl(0.55, 0.12, (6.3 + 2.54 * i, 39.2, 5.15), GOLD)
@@ -165,7 +165,7 @@ cur = []
 bpy.ops.wm.stl_import(filepath=f"{SRC}/wrist.stl", global_scale=1, use_scene_unit=False)
 add(bpy.context.object, PLA)
 bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30))
-box(16, 21, 1.6, 0, 0, 2.5, BLUE, 0.3)
+box(15.57, 20.15, 1.6, 0, 0, 2.5, BLUE, 0.3)
 box(4, 4, 0.9, 1, 0, 4.1, CHIP)
 box(1.6, 3, 1.6, 3.5, -5.5, 4.1, CHIP)
 for i in range(8):

@@ -66,7 +66,7 @@ im, d = sheet(
     T,
     "Internal Layout — Draft",
     [
-        "Lids removed. Component sizes are typical retail-listing values, so measure the real parts before printing."
+        "Lids removed. The MPU6050 is a measured board. Other sizes are typical retail listings, so measure the real parts before printing."
     ],
     "DRAFT CAD — COLLISION-CHECKED IN SOFTWARE, NOT PRINTED",
 )
@@ -109,6 +109,6 @@ lab("prog", R, 1310, "PROG ports", ["USB-C ×2"], "r")
 R = 2420
 lab("w_post", R, 650, "Lid screw post", ["×4"], "r")
 lab("w_slot", R, 790, "Strap slot", ["26 mm long"], "r")
-lab("w_imu", R, 930, "MPU6050", ["pocket 16.6 × 21.6 mm", "lid ribs hold it down"], "r")
+lab("w_imu", R, 930, "MPU6050", ["pocket 16.3 × 20.5 mm", "lid ribs hold it down"], "r")
 lab("w_exit", R, 1110, "Harness exit", ["moved to face the core"], "r")
 im.convert("RGB").save("in/out.png", optimize=True)

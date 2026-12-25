@@ -1,6 +1,7 @@
 """SPARK shared core v03 draft: internal layout on top of v02. Dimensions in mm.
 
-Module sizes are retail-listing nominals, not caliper measurements.
+The MPU6050 is the board measured in di03-fit-coupon-v01/TRIAL_01_MEASUREMENTS.md.
+Other module sizes are retail-listing nominals, not caliper measurements.
 """
 
 import itertools
@@ -23,6 +24,8 @@ TP = (-20, 27.2)
 BAT = (-18, -15)
 BOOST = (-3.2, 20)
 IMU = (15.2, 32.5)
+IMU_PCB = (15.57, 20.15)  # measured HW-123E
+IMU_POCKET = v2.IMU  # 16.3 x 20.5
 SW_Y, SW_Z = 28.3, 10.4
 
 
@@ -51,7 +54,7 @@ def core():
         span(7.3, 10.8, 16.2, 18.2, 3, 10.5),
         span(31.8, IX, 16.2, 18.2, 3, 10.5),  # MCU end stops
         frame(11.6, 11.1, 2.5, *BOOST, 3),
-        frame(21.6, 16.6, 2.5, *IMU, 3),
+        frame(*IMU_POCKET[::-1], 2.5, *IMU, 3),
         span(31.4, IX, SW_Y - 5.6, SW_Y + 5.6, 3, 8.4),  # switch shelf and cheeks
         span(31.4, IX, SW_Y - 5.6, SW_Y - 4.5, 3, 12.6),
         span(31.4, IX, SW_Y + 4.5, SW_Y + 5.6, 3, 12.6),
@@ -86,14 +89,14 @@ def core_lid():
 
 def wrist():
     b, lid = v2.enclosure(34, 39, 10)
-    b = b.union(slab(19.6, 24.6, 3, 2).cut(slab(16.6, 21.6, 4, 2.5, 0.5)))
+    b = b.union(slab(19.6, 24.6, 3, 2).cut(slab(*IMU_POCKET, 4, 2.5, 0.5)))
     b = b.cut(slab(8, 10, 8, 4, 1, 0, -19))  # harness exit now faces the core
     wings = slab(53, 33, 3, r=5)
     for x in (-22, 22):
         wings = wings.cut(slab(3.5, 26, 6, -1, 1.5, x))
-    b = b.union(wings.cut(box(16.6, 21.6, 1, z=2.5)))
-    for y in (-9.9, 9.9):
-        lid = lid.union(box(8, 1.6, 5.9, 0, y, -5.8))  # hold-down ribs on the PCB ends
+    b = b.union(wings.cut(box(*IMU_POCKET, 1, z=2.5)))
+    for y in (-9.45, 9.45):
+        lid = lid.union(box(8, 1.2, 5.9, 0, y, -5.8))  # hold-down ribs on the PCB ends
     return b, lid
 
 
@@ -111,7 +114,7 @@ def parts():  # component envelopes in core coordinates
         .union(box(13, 20, 4, TP[0], TP[1] - 3, PAD + 1.6)),
         "mcu": esp,
         "boost": box(11, 10.5, 3, *BOOST, FLOOR),
-        "imu (waist)": box(21, 16, 3.3, *IMU, FLOOR),
+        "imu (waist)": box(*IMU_PCB[::-1], 3.3, *IMU, FLOOR),
         "switch": box(3.9, 8.7, 3.7, IX - 1.95, SW_Y, SW_Z - 1.85).union(
             box(5, 6, 1, IX - 6.4, SW_Y, SW_Z - 0.5)
         ),
@@ -169,7 +172,9 @@ if __name__ == "__main__":
     assert vol(c, lidup) < 1e-3, "lid lip hits core"
     docked = c.translate((0, 0, PLATE))
     assert vol(docked, v2.carrier(94, 49, 32)) < 1e-3, "dock"
-    imu = box(16, 21, 1.6, z=2.5).union(box(16, 17.5, 1.7, z=4.1))
+    imu = box(*IMU_PCB, 1.6, z=2.5).union(box(IMU_PCB[0], 17.5, 1.7, z=4.1))
+    for pcb, pocket in zip(IMU_PCB, IMU_POCKET, strict=True):
+        assert 0.2 <= pocket - pcb <= 0.8, "IMU pocket too tight or too loose"
     wlu = wl.translate((0, 0, 10))
     print(
         "wrist imu overlap",
@@ -180,12 +185,12 @@ if __name__ == "__main__":
     )
     if vol(imu, w) > 1e-3 or vol(imu, wlu) > 1e-3 or vol(w, wlu) > 1e-3:
         bad.append("wrist")
-    # Control: the same real-size parts must fail in v02.
+    # Compare with v02: the measured IMU fits; the battery and charger do not.
     old = v2.build()
     f2 = P["battery"].translate((-18.25 - BAT[0], 0, 0))
     print(
         "v02 control: IMU in wrist pocket overlap",
-        round(vol(box(16, 21, 1.6, z=3), old["wrist"]), 2),
+        round(vol(box(*IMU_PCB, 1.6, z=3), old["wrist"]), 2),
         "mm3; battery side gap in bay",
         round(gap(f2, old["core"]), 2),
         "; charger overlap",

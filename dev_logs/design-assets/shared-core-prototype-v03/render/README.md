@@ -17,4 +17,4 @@ Render into an existing work folder outside the repo:
 - `wrist_and_layout_label.py` takes no arguments. Run it from a folder holding `wr/` (the wrist render) and `in/` (the layout render). It writes `out.png` into each.
 - Run the label scripts with `uv run --no-project --with pillow python <script>`.
 
-The electronics are simplified blocks. `internal_layout.py` still draws the MPU6050 at the 16 × 21 mm listing size.
+The electronics are simplified blocks.
