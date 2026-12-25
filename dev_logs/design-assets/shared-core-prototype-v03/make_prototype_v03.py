@@ -60,7 +60,7 @@ def core():
     ]
     for a in adds:
         b = b.union(a)
-    for (x, y), r in zip(LID_POSTS, (4.2, 4.2, 3.2), strict=False):
+    for (x, y), r in zip(LID_POSTS, (4.2, 4.2, 3.2), strict=True):
         b = b.union(post(x, y, 1, r, H - 1)).cut(post(x, y, 6, 1.15, H))
     for x in (-21, 21):  # deeper than v02 so an M2.5 x 8 dock screw cannot bottom out
         b = b.union(post(x, 0, 0, 4, PAD)).cut(post(x, 0, -1, 1.15, 6))
@@ -75,7 +75,7 @@ def core():
 
 def core_lid():
     lip = box(W - 5.6, L - 5.6, 1.6, z=-1.5).cut(box(W - 8.6, L - 8.6, 4, z=-2))
-    for (x, y), r in zip(LID_POSTS, (4.8, 4.8, 3.8), strict=False):
+    for (x, y), r in zip(LID_POSTS, (4.8, 4.8, 3.8), strict=True):
         lip = lip.cut(post(x, y, -3, r, 3))
     lip = lip.cut(span(-5.5, 5.5, 38, 46, -3, 0))
     lid = slab(W, L, 3, r=5).union(lip)

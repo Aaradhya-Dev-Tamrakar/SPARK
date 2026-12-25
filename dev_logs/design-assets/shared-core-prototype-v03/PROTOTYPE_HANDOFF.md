@@ -40,6 +40,10 @@ The carriers and waistband clip are unchanged. Use the v02 files.
 - The v02 forearm carrier docks without overlap.
 - The v02 wrist pocket fails the same sensor-board check.
 
+## Fitting the boards
+
+The charger and ESP32 cannot drop straight in, because their USB sockets sit inside closed openings. Put the USB end in first with the other end raised, then lower it: about 12° for the charger and 4° for the ESP32. Both paths are clear in CAD, assuming the ESP32 sockets overhang the board by 1 mm.
+
 ## Combined assembly
 
 `arm_assembly.step` holds the arm node in its worn position: the forearm carrier, core, both lids and the wrist pod. It also holds the module envelopes, named `placeholder_*`. Do not print those. No two bodies overlap, and the file re-imports as 11 solids.
@@ -61,6 +65,6 @@ With supports on, the slicer supports only the core: mainly its two USB openings
 - Open the `.3mf` in Bambu Studio Preview and check the 22 mm bridge over the programming ports. If it sags, paint support there only.
 - Test wireless range. The antenna is about 14 mm from the battery and, on the waist node, about 2 mm from the IMU board.
 - Hold the boards down with foam tape. The switch has no positive lock and probably needs glue.
-- Check that a USB-C plug reaches the charging port, which sits about 1.5 mm inside the wall face.
+- Check that USB-C plugs reach all the ports. The sockets sit about 1.5 to 2 mm inside the wall face, and the openings are too small for most plug housings.
 
 STL files are in print orientation; STEP files keep assembly coordinates. Regenerate from this directory with `uv run --no-project --with cadquery==2.6.1 --python 3.12 python make_prototype_v03.py`. The script imports shared helpers from `../shared-core-prototype-v02/` and fails if a check does not pass.
