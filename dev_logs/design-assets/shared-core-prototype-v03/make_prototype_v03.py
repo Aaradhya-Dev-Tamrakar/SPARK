@@ -194,3 +194,25 @@ if __name__ == "__main__":
     )
     print("PROBLEMS:", bad or "none")
     assert not bad
+    # Arm node as worn; module envelopes are named placeholder_* so they are not mistaken for prints.
+    wy = 100.5  # keeps v02's 37 mm gap between core and wrist
+    placed = {
+        "forearm_carrier": v2.carrier(94, 49, 32),
+        "core": docked,
+        "core_lid": cl.translate((0, 0, PLATE + H)),
+        "wrist": w.translate((0, wy, 0)),
+        "wrist_lid": wl.translate((0, wy, 10)),
+        "placeholder_wrist_imu": imu.translate((0, wy, 0)),
+    }
+    for n, s in P.items():
+        if n != "imu (waist)":
+            placed[f"placeholder_{n}"] = s.translate((0, 0, PLATE))
+    for (n, a), (m, b_) in itertools.combinations(placed.items(), 2):
+        assert vol(a, b_) < 2e-3, f"assembly: {n} overlaps {m}"
+    asm = cq.Assembly()
+    for n, s in placed.items():
+        asm.add(s, name=n, color=cq.Color("steelblue" if n.startswith("placeholder") else "gray"))
+    asm.save(str(OUT / "arm_assembly.step"))
+    back = cq.importers.importStep(str(OUT / "arm_assembly.step"))
+    assert len(back.solids().vals()) == sum(len(s.solids().vals()) for s in placed.values())
+    print("assembly", len(placed), "parts,", len(back.solids().vals()), "solids")

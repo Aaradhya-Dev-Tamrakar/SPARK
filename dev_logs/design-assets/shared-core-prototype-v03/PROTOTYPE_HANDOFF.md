@@ -2,7 +2,7 @@
 
 **Tracking:** [issue #63](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/63), milestone [Prototype Fit Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/4). Follows v02 ([issue #43](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/43)).
 
-**Evidence state:** draft CAD, collision-checked in software. Not sliced, printed or fitted. Module sizes come from retail listings, not from measured parts.
+**Evidence state:** draft CAD, collision-checked in software and sliced headlessly. Not printed or fitted. Module sizes come from retail listings, not from measured parts.
 
 ![Internal layout](internal_layout.png)
 
@@ -40,10 +40,25 @@ The carriers and waistband clip are unchanged. Use the v02 files.
 - The v02 forearm carrier docks without overlap.
 - The v02 wrist pocket fails the same sensor-board check.
 
+## Combined assembly
+
+`arm_assembly.step` holds the arm node in its worn position: the forearm carrier, core, both lids and the wrist pod. It also holds the module envelopes, named `placeholder_*`. Do not print those. No two bodies overlap, and the file re-imports as 11 solids.
+
+## Slice results
+
+`shared-core-prototype-v03-A1-GenericPLA.3mf` holds the arm node on one plate: the four v03 parts and the v02 forearm carrier. Settings match v02: Bambu Lab A1 0.4 nozzle, Generic PLA @BBL A1, 0.20mm Standard @BBL A1, Textured PEI Plate, 5 mm outer brim.
+
+| Slice | Supports | Time | Filament |
+|---|---|---|---|
+| Check pass | Tree (auto) | 2 h 29 min | 72.54 g |
+| **Print file** | **Off** | **2 h 24 min** | **71.54 g** |
+
+With supports on, the slicer adds support only at the core's two USB openings, up to Z 12.8 mm. With supports off, their tops print as bridges: 22 mm over the programming ports and 10 mm over the charging port. The longest bridge in v02 was 12 mm. These are slicer estimates, not measured print times.
+
 ## Before printing
 
 - Measure every module. The ESP32 USB port positions and the boost converter height (3 mm) are assumptions.
-- Slice the core with supports off and check the 22 mm bridge over the programming ports.
+- Open the `.3mf` in Bambu Studio Preview and check the 22 mm bridge over the programming ports. If it sags, paint support there only.
 - Test wireless range. The antenna is about 14 mm from the battery and, on the waist node, about 2 mm from the IMU board.
 - Hold the boards down with foam tape. The switch has no positive lock and probably needs glue.
 - Check that a USB-C plug reaches the charging port, which sits about 1.5 mm inside the wall face.
