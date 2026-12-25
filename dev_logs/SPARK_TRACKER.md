@@ -15,6 +15,8 @@ Current phase labels and colors are listed in [Delivery Milestones](../README.md
 
 **Portal designs (December 25, 2026, issue #66):** The project portal now shows the design concept sheet (AI-generated), the v03 draft internal layout and the three v02 exploded views, labelled as unprinted draft CAD.
 
+**Mirror deploy fix (December 25, 2026, issue #68):** The Drive manifest commit no longer carries a CI skip marker, which had stopped the mirror from deploying the portal after a merge.
+
 **v66 change log (December 3, 2026 — Shared-Core PLA Fit Prototype, Issue #32):**
 
 - Added the shared-core packaging mock-up under [`shared-core-prototype-v01`](design-assets/shared-core-prototype-v01/), including CadQuery source, STEP/STL exports, assembled preview, and a one-plate Bambu Studio A1 Generic PLA project. See [`PROTOTYPE_HANDOFF.md`](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) for modeled screw interfaces and the print evidence boundary.
