@@ -2,7 +2,7 @@
 
 **Tracking:** [issue #63](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/63), milestone [Prototype Fit Validation](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/milestone/4). Follows v02 ([issue #43](https://github.com/Aaradhya-Dev-Tamrakar/SPARK/issues/43)).
 
-**Evidence state:** draft CAD, collision-checked in software and sliced headlessly. Not printed or fitted. Module sizes come from retail listings, not from measured parts.
+**Evidence state:** draft CAD, collision-checked in software and sliced headlessly. Not printed or fitted. Most module sizes come from retail listings. The MPU6050 has been measured, and v03 does not match it yet (see [Known error](#known-error-mpu6050-pocket)).
 
 ![Internal layout](internal_layout.png)
 
@@ -15,7 +15,10 @@ v02 was sized from the DI-01 and DI-03 notes. Typical listings for the ordered m
 | TP4056 with protection, USB-C | 15 × 17 | 17 × 28 × 5.6 | No position puts its USB port at an end wall |
 | ESP32-S3 N16R8, 44-pin | 25 × 50 | 27.94 × 57.15 board, 63.3 long with antenna | A corner post keeps its USB ports away from the wall |
 | 1100 mAh LiPo (603450) | 32 × 52 × 7 | 34.5 × 52.5 × 6.2 | No spare width in the 34.5 mm bay |
-| MPU6050 (GY-521) | 15 × 20 | 16 × 21 × 3.3 | Longer than the 20.5 mm wrist pocket |
+
+## Known error: MPU6050 pocket
+
+v03 uses a 16 × 21 mm listing size for the MPU6050. The real HW-123E board was already measured at **15.57 × 20.15 mm** in [Trial 01](../di03-fit-coupon-v01/TRIAL_01_MEASUREMENTS.md). It fits the v02 wrist pocket (16.3 × 20.5 mm). The v03 pocket (16.6 × 21.6 mm) leaves about 1.0 mm of play across and 1.5 mm along the board, so the sensor could shift. The waist-node seat in the core has the same play. Return both to 16.3 × 20.5 mm before printing.
 
 ## Changes from v02
 
@@ -38,7 +41,7 @@ The carriers and waistband clip are unchanged. Use the v02 files.
 - No module overlaps the core, the lid or another module. The battery can swell 20 % in thickness without touching the lid.
 - A straight path is open from each USB socket through its wall.
 - The v02 forearm carrier docks without overlap.
-- The v02 wrist pocket fails the same sensor-board check.
+- The v02 wrist pocket fails the same check, but only for the 16 × 21 mm listing size. The measured board fits it.
 
 ## Fitting the boards
 
@@ -61,7 +64,8 @@ With supports on, the slicer supports only the core: mainly its two USB openings
 
 ## Before printing
 
-- Measure every module. The ESP32 USB port positions and the boost converter height (3 mm) are assumptions.
+- Fix the MPU6050 pockets, then re-export and re-slice.
+- Measure every other module. The ESP32 USB port positions and the boost converter height (3 mm) are assumptions.
 - Open the `.3mf` in Bambu Studio Preview and check the 22 mm bridge over the programming ports. If it sags, paint support there only.
 - Test wireless range. The antenna is about 14 mm from the battery and, on the waist node, about 2 mm from the IMU board.
 - Hold the boards down with foam tape. The switch has no positive lock and probably needs glue.
