@@ -11,6 +11,8 @@ Current phase labels and colors are listed in [Delivery Milestones](../README.md
 
 **CAD training (December 16, 2026):** The Fusion + AI demo for Sankalpa is in progress. The AI-built forearm carrier is done and the manual round is next. Continue from the [session handoff](chats/2026-12-16_FUSION-AI-CAD-DEMO_HANDOFF.md).
 
+**Shared-core v03 draft (December 25, 2026, issue #63):** The core and wrist pod have a draft internal layout sized from typical retail listings, because the TP4056, ESP32-S3, LiPo and MPU6050 are larger than the earlier notes. It is collision-checked in software only. Measure the real modules before printing. See the [v03 handoff](design-assets/shared-core-prototype-v03/PROTOTYPE_HANDOFF.md).
+
 **v66 change log (December 3, 2026 — Shared-Core PLA Fit Prototype, Issue #32):**
 
 - Added the shared-core packaging mock-up under [`shared-core-prototype-v01`](design-assets/shared-core-prototype-v01/), including CadQuery source, STEP/STL exports, assembled preview, and a one-plate Bambu Studio A1 Generic PLA project. See [`PROTOTYPE_HANDOFF.md`](design-assets/shared-core-prototype-v01/PROTOTYPE_HANDOFF.md) for modeled screw interfaces and the print evidence boundary.
