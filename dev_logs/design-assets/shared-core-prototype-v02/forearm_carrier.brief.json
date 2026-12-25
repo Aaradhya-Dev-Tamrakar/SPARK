@@ -1,0 +1,22 @@
+{
+  "job_id": "spark-forearm-carrier-v02",
+  "customer_request": "SPARK shared-core-prototype-v02 flat forearm carrier fit check with strap-pull FEA and rigid-body dock screening",
+  "dimensions_mm": { "x": 94.0, "y": 49.0, "z": 5.7 },
+  "mating_fit": "sliding_fit",
+  "operating_temp_c": 37.0,
+  "mechanical_load": "strap_tension_light",
+  "flexibility": "rigid",
+  "material": "pla",
+  "ink_or_chemical_contact": false,
+  "food_contact": false,
+  "safety_critical": false,
+  "max_revisions": 2,
+  "process": "fdm_a1",
+  "fea": {
+    "mesh_size_mm": 3.5,
+    "fixed_face": "x_min",
+    "load_face": "x_max",
+    "total_force_n": 30.0,
+    "load_axis": 1
+  }
+}
