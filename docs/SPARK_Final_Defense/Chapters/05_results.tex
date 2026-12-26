@@ -28,7 +28,46 @@ AUC-ROC & .9272 & .9272 & .9272\\\bottomrule
 \end{table}
 The October log records 126,856 augmented training windows and an 18,912-byte quantized export. The configuration instead lists a safety threshold of 0.4065 alongside the same safety metrics, while the log prints 0.4236. This disagreement blocks a settled deployed-threshold claim. The October INT8 export size is available; a matching held-out INT8 performance report is not established by the older August report. The 89.81\% safety sensitivity remains below the 90\% target.
 
-The 38,426-window corpus count is an inventory, not the denominator of either held-out table. Neither retained report supplies a complete immutable list of held-out subject IDs. The name of a split helper does not establish class stratification; subject grouping and class balance must each be checked from the run manifest.
+The 38,426-window corpus count is an inventory, not the denominator of either held-out table. Neither retained archived report supplies a complete immutable list of held-out subject IDs.
+
+\section{Paired October Provenance Audit (Locally Checked, Issue \#10)}
+To establish an inspectable, leakage-free baseline for the October firmware model without Colab compute (0\,CUs, local CPU execution), \path{training/audit_model_provenance.py} evaluated \path{spark_cnn_upgraded.keras} (157{,}874\,B, SHA256 \texttt{87deda97\ldots57acb}) alongside \path{spark_cnn_int8_upgraded.tflite} (18{,}912\,B, SHA256 \texttt{dd0e8e3d\ldots5a2ea}). Exact byte parity between the FlatBuffer and the payload embedded in \path{firmware/main/models/spark_cnn_int8.h} is confirmed. This manifest (\path{evidence/october_provenance_manifest.json}) is \textbf{locally checked} on waist-mounted SisFall raw ADC counts; wrist-to-waist transfer remains unverified.
+
+The archived October split counts (31{,}714/3{,}005/3{,}707) did \emph{not} reproduce from seed 42 under probed \texttt{GroupShuffleSplit} configurations. Accordingly, the audit reports a clean 8-subject held-out split (6{,}712 windows: 1{,}575 fall, 5{,}137 ADL; test subjects SA05, SA07, SA14, SE04, SE05, SE08, SE11, SE14; validation subjects SA19, SA21, SE06, SE12) with validation-only threshold selection, without claiming to settle the historical 0.4236 vs.\ 0.4065 disagreement.
+
+\begin{table}[htbp]
+\centering\caption{Paired October FP32 vs.\ INT8 evaluation on the clean 8-subject SisFall test split (6{,}712 windows; waist-mounted benchmark observation, locally checked). Parentheses give 95\% subject-clustered bootstrap CIs (1{,}000 resamples; 975 valid).}
+\label{tab:october_paired}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Operating Point & Model ($\tau$) & Sensitivity & Specificity & AUC-ROC\\\midrule
+Default ($\tau=0.50$) & FP32 (0.5000) & .8317 (.8210--.8476) & .8402 (.7577--.9134) & .9284 (.8984--.9490)\\
+Default ($\tau=0.50$) & INT8 (0.5000) & .8241 (.7905--.8571) & .8059 (.7446--.8600) & .9075 (.8772--.9323)\\
+Val Safety ($\ge 90\%$ val) & FP32 (0.4321) & .8813 (.8705--.8895) & .7674 (.6826--.8459) & .9284 (.8984--.9490)\\
+Val Safety ($\ge 90\%$ val) & INT8 (0.4570) & .8679 (.8343--.9067) & .7411 (.6876--.7915) & .9075 (.8772--.9323)\\\bottomrule
+\end{tabular}}
+\end{table}
+
+At default $\tau=0.50$, INT8 quantization shifts sensitivity by $-0.0076$ (CI $[-0.0305, 0.0095]$), specificity by $-0.0343$ (CI $[-0.0641, -0.0077]$), F1 by $-0.0362$ ($0.7070 \to 0.6708$), and AUC-ROC by $-0.0209$ (CI $[-0.0300, -0.0096]$). Neither validation-tuned operating point meets the stated $\ge 0.90$ sensitivity target on the held-out test split (INT8 safety sensitivity $0.8679$; FP32 $0.8813$). Complete per-activity F01--F15/D01--D19 confusion counts are retained in \path{evidence/october_provenance_manifest.json}.
+
+\section{End-to-End Two-Layer Cascade Replay (Locally Checked, Issue \#10)}
+Window-level CNN recall conceals Layer~1 gate misses. Using \path{training/evaluate_cascade_replay.py}, all 757 raw held-out SisFall trials (225 fall, 532 ADL; 2.8809 non-fall hours across the same 8 subjects) were replayed through Layer~1 ($|a|\ge 2.5g$ in physical $g$), the October INT8 FlatBuffer, and a 2.0\,s duplicate-alarm merge rule (\path{evidence/cascade_replay_report.json}). This is an \textbf{offline waist-mounted SisFall replay}, not wearable or clinical performance.
+
+At stride 50 samples (0.5\,s at 100\,Hz), Layer~1 passes 220/225 fall trials (97.78\%, 5 gate misses), rejects 396/532 ADL trials (74.44\%), and skips 79.28\% of ADL windows (19{,}143 total; 3{,}966 triggered; 80.20\% skip across all 25{,}215 windows). End-to-end cascade results are summarized in Table~\ref{tab:cascade_replay}.
+
+\begin{table}[htbp]
+\centering\caption{Held-out raw-trial cascade replay (757 waist-mounted SisFall trials, 2.0\,s alarm merge, locally checked). Event sensitivity includes all 5 Layer~1 gate misses.}
+\label{tab:cascade_replay}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Operating Point & $\tau$ & Event Sens. (Misses) & Merged ADL FA & FAR / non-fall hr & Median Peak Delay\\\midrule
+Default / Val Youden & 0.5000 & .9689 (5 L1 + 2 L2) & 82 (25 trials) & 28.46 & +0.23\,s\\
+Val Safety ($\ge 90\%$ val) & 0.4570 & .9733 (5 L1 + 1 L2) & 93 (31 trials) & 32.28 & +0.22\,s\\
+Archived Config Ref. & 0.4065 & .9733 (5 L1 + 1 L2) & 108 (36 trials) & 37.49 & +0.21\,s\\\bottomrule
+\end{tabular}}
+\end{table}
+
+While event-level fall sensitivity exceeds 96.8\% on waist-mounted SisFall trials, false-alarm rates of 28.46--37.49 alarms per non-fall hour highlight the need for additional temporal confirmation, quantization-aware training, and wrist-placed evaluation before deployment.
 
 \section{Current verification and artifact inspection}
 Current local array inspection confirms $(38426,200,6)$ float32 windows, 38 subject values, and 34 activity codes in the metadata. A byte comparison confirms that the firmware header contains the newer 18,912-byte model, not the August 18,904-byte file. These checks confirm shape and identity; they do not establish deployed inference.
@@ -81,25 +120,34 @@ Saved point estimates lack subject-clustered confidence intervals and complete i
 Event sensitivity, false alarms per hour, physical timing, wrist transfer, and elderly clinical performance remain unmeasured. Integrated evaluation must include every annotated fall, including gate rejections; classifier recall alone conceals gate misses.
 
 \section{Kinematic Feature Attribution and Explainability Analysis}
-Input-times-gradient attribution shows that the 1D CNN distributes its sensitivity across all six IMU axes with a modest $a_z$ lead, and it does not show temporal concentration within a fixed impact segment. Attributions $A_{t,c} = X_{t,c}\,\partial P(\mathrm{FALL})/\partial X_{t,c}$ were computed for 300 fall-labelled windows sampled (seed 42) from the 6{,}712-window subject-disjoint test split, and for up to 30 windows each of four high-acceleration ADL codes (Issue~\#12). Windows were sampled by label, not filtered by correct prediction. Per window, absolute attributions were summed over time and normalized to unit sum across channels. These are gradient saliency summaries, not Shapley values; the ``shap'' prefix in figure filenames is a legacy identifier.
+Input-times-gradient attribution shows that the October FP32 1D CNN (\path{spark_cnn_upgraded.keras}, evaluated at $\tau=0.50$ on the clean 8-subject test split of 6{,}712 windows) distributes its sensitivity across all six IMU axes, with a modest $a_z$ and $a_x$ lead. Attributions $A_{t,c} = X_{t,c}\,\partial P(\mathrm{FALL})/\partial X_{t,c}$ were computed over 300 fall-labelled windows, plus TP (300/1{,}310), FP (300/821), FN (265/265), and TN (300/4{,}316) strata (Issue~\#10, Issue~\#12; \path{Figures/shap_attribution_metrics.json}). Per window, absolute attributions were summed over time and normalized to unit sum across channels. These are gradient saliency summaries, not Shapley values; the ``shap'' prefix in figure filenames is a legacy identifier.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\textwidth]{Figures/fig_shap_channel_attribution.pdf}
-\caption{Mean normalized channel attribution over 300 held-out fall-labelled windows. A uniform split would assign 16.7\% per channel; error bars (one standard deviation) overlap across most channels.}
+\caption{Mean normalized channel attribution over 300 held-out fall-labelled windows (October FP32 model, waist-mounted SisFall). A uniform split assigns 16.7\% per channel; error bars denote one standard deviation.}
 \label{fig:shap_channel}
 \end{figure}
 
-Accelerometer channels receive $57.8\%$ of attribution and gyroscope channels $41.8\%$ (Figure~\ref{fig:shap_channel}). The largest single channel is $a_z$ ($21.0 \pm 19.1\%$), followed by $a_y$ ($18.6 \pm 15.3\%$), $a_x$ ($18.2 \pm 18.5\%$), and $\omega_x$ ($17.4 \pm 11.1\%$); $\omega_z$ is lowest ($9.6 \pm 10.2\%$). The leading channels sit within a few percentage points of the uniform $16.7\%$ and their per-window spread exceeds the gaps between them, so the ranking is not stable at the window level. The defensible reading is that the model uses all axes, with weaker reliance on yaw rate, rather than that it detects a specific vertical-impact signature. Axis labels are in the device frame; without a fixed wrist orientation they do not map to gravity-aligned ``vertical'' or ``lateral'' directions.
+Accelerometer channels receive $57.75\%$ of attribution mass and gyroscope channels $41.24\%$ (Figure~\ref{fig:shap_channel}). The largest single channels are $a_z$ ($24.1 \pm 20.6\%$), $a_x$ ($20.3 \pm 19.3\%$), and $\omega_x$ ($19.9 \pm 14.0\%$), followed by $a_y$ ($13.4 \pm 11.7\%$), $\omega_y$ ($13.2 \pm 10.6\%$), and $\omega_z$ ($8.1 \pm 9.5\%$). Per-window spread still overlaps across leading channels, so the defensible reading is multi-axis reliance with weaker dependence on yaw rate $\omega_z$. Axis labels remain in the device frame; without fixed wrist calibration, they do not map to gravity-aligned clinical directions.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\textwidth]{Figures/fig_shap_temporal_saliency.pdf}
-\caption{Signal and absolute attribution for the single highest-scoring sampled fall window (200 samples at 100\,Hz). The shaded band marks the fixed 0.8--1.4\,s segment, which is not aligned to an annotated impact; this example is illustrative and not representative of the cohort.}
+\caption{Peak-aligned signal and absolute attribution over 200 samples (100\,Hz). Fixed-segment averaging distributes mass near proportionally to duration, whereas peak-impact alignment concentrates mass around $[-0.2, +0.4]$\,s.}
 \label{fig:shap_temporal}
 \end{figure}
 
-Across the 300 windows, the fixed segments receive $38.5\%$ (0.0--0.8\,s), $31.0\%$ (0.8--1.4\,s), and $30.1\%$ (1.4--2.0\,s) of attribution mass. These segments cover $40\%$, $30\%$, and $30\%$ of the samples, so attribution is distributed in proportion to duration and shows no concentration in the middle segment. Because falls are not aligned to a common impact time across windows, this null result does not show that the model ignores impact; it shows that fixed-segment averaging cannot test that claim. An impact-aligned analysis, re-centring each window on its peak acceleration magnitude, is required before any temporal claim is made.
+Under fixed-segment averaging, mass distributes near proportionally to window duration: $39.6\%$ ($0.0\text{--}0.8\,\text{s}$), $30.8\%$ ($0.8\text{--}1.4\,\text{s}$), and $28.6\%$ ($1.4\text{--}2.0\,\text{s}$). When windows are aligned to each sample's peak acceleration magnitude, the $[-0.2, +0.4]$\,s impact core (30\% of window duration) concentrates \textbf{44.45\%} of attribution mass (vs.\ $30.19\%$ pre-impact $[-1.0, -0.2]$\,s and $24.36\%$ post-impact $[+0.4, +1.0]$\,s). Across prediction strata, mean peak-aligned impact-core mass is $44.28\%$ for TP, $39.65\%$ for FN, $41.76\%$ for TN, and $34.25\%$ for FP.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{Figures/fig_shap_faithfulness_ablation.pdf}
+\caption{Channel and temporal occlusion faithfulness ablation over 300 held-out fall windows (baseline mean $P(\mathrm{FALL})=0.7953$). Occluding top-salient channels or time segments drops predicted probability more strongly than bottom-salient regions.}
+\label{fig:shap_faithfulness}
+\end{figure}
+
+To verify whether saliency reflects functional model sensitivity rather than noise, occlusion faithfulness ablation (Figure~\ref{fig:shap_faithfulness}) masked top-2 vs.\ bottom-2 salient channels and top-20\% vs.\ bottom-20\% salient time segments. Mean probability drops $\Delta P(\mathrm{FALL})$ are $+0.1062$ (top-2 channels) vs.\ $+0.0346$ (bottom-2), giving a channel faithfulness gap of \textbf{$+0.0716$}, and $+0.1495$ (top-20\% time) vs.\ $+0.0673$ (bottom-20\%), giving a temporal faithfulness gap of \textbf{$+0.0823$}. Per-channel drops peak at $a_x$ ($+0.1364$) and $a_z$ ($+0.0746$). These results are \textbf{locally checked} faithfulness diagnostics on waist-mounted SisFall, not causal clinical attributions.
 
 \begin{figure}[htbp]
 \centering
@@ -108,4 +156,4 @@ Across the 300 windows, the fixed segments receive $38.5\%$ (0.0--0.8\,s), $31.0
 \label{fig:shap_adl_contrast}
 \end{figure}
 
-For the ADL groups (Figure~\ref{fig:shap_adl_contrast}), $a_z$ attribution is lower than for falls: $6.6\%$ (D08), $15.2\%$ (D13), $8.9\%$ (D15), and $10.6\%$ (D17). D08, D15, and D17 instead concentrate on $a_y$ ($36$--$43\%$) and $\omega_x$ ($24$--$38\%$), while D13 is spread more evenly. This shows that the gradient of $P(\mathrm{FALL})$ responds to different channels for these activities. It does not show how the classifier rejects them: attribution is reported for all sampled windows regardless of predicted class, group sizes are at most 30 windows drawn from few subjects, and no per-activity false-alarm rate is reported alongside. Linking attribution patterns to false-alarm behaviour requires the per-activity confusion counts and subject-level resampling described in the statistical limitations above.
+For the ADL strata (Figure~\ref{fig:shap_adl_contrast}), gyroscope attribution dominates TN windows ($61.09\%$ gyro vs.\ $38.91\%$ accel), whereas TP fall windows weight accelerometer channels more heavily ($59.23\%$ accel vs.\ $39.43\%$ gyro). This gradient separation reflects distinct input sensitivities, not causal proof of rejection mechanisms.
