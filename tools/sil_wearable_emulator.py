@@ -411,7 +411,8 @@ def build_wire_payload(
     return json.dumps(payload).encode("utf-8")
 
 
-def _post_replay_http(gateway_url: str, raw_payload: bytes, timeout_s: float = 5.0) -> int:
+def _post_replay_http(gateway_url: str, raw_payload: bytes, timeout_s: float = 30.0) -> int:
+    """POST a single Wire Format v1 payload to /api/replay and return HTTP status."""
     url = gateway_url.rstrip("/") + "/api/replay"
     req = urllib.request.Request(
         url,

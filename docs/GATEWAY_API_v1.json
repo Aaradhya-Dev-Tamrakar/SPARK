@@ -3,7 +3,7 @@
   "info": {
     "title": "SPARK Gateway API",
     "version": "1.0.0",
-    "summary": "Local REST, SSE, and clinical report API for the SPARK Layer 2 Gateway.",
+    "summary": "Local REST, SSE, and incident dossier API for the SPARK Layer 2 Gateway.",
     "description": "Machine-readable contract for Layer 3 web/mobile clients and SIL emulators integrating with gateway/server.py (Python stdlib ThreadingHTTPServer). Wire payloads follow docs/WIRE_FORMAT_v1.md."
   },
   "servers": [
@@ -126,7 +126,7 @@
     },
     "/api/reports/{event_id}": {
       "get": {
-        "summary": "Download clinical PDF incident dossier",
+        "summary": "Download PDF incident dossier",
         "parameters": [
           {
             "name": "event_id",
@@ -153,7 +153,7 @@
     },
     "/api/reports/{event_id}.html": {
       "get": {
-        "summary": "View standalone HTML clinical incident dossier",
+        "summary": "View standalone HTML incident dossier",
         "parameters": [
           {
             "name": "event_id",
