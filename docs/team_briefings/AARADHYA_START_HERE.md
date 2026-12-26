@@ -16,7 +16,7 @@ As **Project Lead & Systems Architect**, your ownership spans the mathematical, 
 flowchart TD
     subgraph WEARABLE["🔧 ESP32-S3 Wearable Node (Rupesh / Sankalpa)"]
         IMU["MPU6050 6-Axis IMU\n200 Hz Sampling"]
-        L1{"Layer 1 Gate\n|a| > 2.5g, Δt < 300ms"}
+        L1{"Layer 1 Gate\n|a| >= 2.5g exceedance"}
         L2["Layer 2 CNN\n18.5 KB INT8 Model (Your Model)"]
         BLE["BLE GATT Notification\nWire Format v1 JSON"]
         IMU --> L1
@@ -29,7 +29,7 @@ flowchart TD
         SHAP["SHAP Explainability Engine\nGradient Saliency & Peak Attribution"]
         HTML["Responsive HTML Dossier\nLaTeX Booktabs + 60-30-10 Palette"]
         BLINK["Headless Blink PDF Exporter\nmsedge.exe / chrome.exe"]
-        REST["FastAPI Daemon (Port 8000)\nEvent Feed & Replay Streamer"]
+        REST["Stdlib ThreadingHTTPServer (Port 8000)\nEvent Feed & Replay Streamer"]
         
         RX --> SHAP
         SHAP --> HTML
@@ -107,7 +107,7 @@ SPARK/
 │
 ├── gateway/                         ◄◄◄ GATEWAY & EXPLAINABILITY ◄◄◄
 │   ├── main.py                      ← CLI entry point (supports null, replay, serial)
-│   ├── server.py                    ← FastAPI daemon serving REST API & web dashboard
+│   ├── server.py                    ← Stdlib ThreadingHTTPServer serving REST API & web dashboard
 │   ├── receiver/                    ← Bleak BLE client & Serial stream readers
 │   ├── shap_pipeline/
 │   │   ├── explainer.py             ← CnnShapExplainer & PeakFeatureExplainer

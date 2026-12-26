@@ -1,0 +1,922 @@
+{
+  "evidence_tier": "locally checked (offline waist SisFall benchmark; not wrist wearable or clinical)",
+  "domain_caveat": "Evaluated on waist-mounted SisFall ADXL345/ITG3200 raw counts; wrist-to-waist transfer is unverified.",
+  "compute_cost": "0 Colab CUs (local CPU execution)",
+  "seed": 42,
+  "artifacts": {
+    "keras_model": {
+      "path": "f:\\Aaradhya-Dev-Tamrakar\\SPARK\\data\\processed_sisfall\\model\\spark_cnn_upgraded.keras",
+      "bytes": 157874,
+      "sha256": "87deda977386faa83e0aa5a6f3598da0ff1be02f932453807abd68f15c457acb"
+    },
+    "tflite_int8_model": {
+      "tflite_path": "f:\\Aaradhya-Dev-Tamrakar\\SPARK\\data\\processed_sisfall\\model\\spark_cnn_int8_upgraded.tflite",
+      "header_path": "firmware\\main\\models\\spark_cnn_int8.h",
+      "tflite_bytes": 18912,
+      "header_payload_bytes": 18912,
+      "tflite_sha256": "dd0e8e3d6b201acba2b524a1f911958f70bf15a52bc6592eb5cec97e78d5a2ea",
+      "header_payload_sha256": "dd0e8e3d6b201acba2b524a1f911958f70bf15a52bc6592eb5cec97e78d5a2ea",
+      "header_file_sha256": "acf15edc98262863a6ad4341154fa7ca474a67a2933ddb598dce5259181be565",
+      "exact_byte_parity": true
+    },
+    "tflite_tensor_quantization": {
+      "input_shape": [
+        1,
+        200,
+        6
+      ],
+      "input_dtype": "<class 'numpy.int8'>",
+      "input_scale": 86.03921508789062,
+      "input_zero_point": 7,
+      "output_shape": [
+        1,
+        2
+      ],
+      "output_dtype": "<class 'numpy.int8'>",
+      "output_scale": 0.00390625,
+      "output_zero_point": -128
+    }
+  },
+  "split_reproducibility": {
+    "archived_counts": {
+      "train": 31714,
+      "val": 3005,
+      "test": 3707
+    },
+    "reproduced_exact_october_split": false,
+    "matched_candidate": null,
+    "probed_candidates": [
+      {
+        "name": "train_cnn_py_default_seed42",
+        "train": 27335,
+        "val": 4379,
+        "test": 6712,
+        "matches_october_31714_3005_3707": false
+      },
+      {
+        "name": "two_stage_test10_val10_seed42",
+        "train": 30339,
+        "val": 4380,
+        "test": 3707,
+        "matches_october_31714_3005_3707": false
+      },
+      {
+        "name": "two_stage_test10_rem10_seed42",
+        "train": 30339,
+        "val": 4380,
+        "test": 3707,
+        "matches_october_31714_3005_3707": false
+      }
+    ]
+  },
+  "threshold_provenance_note": "The archived October 31714/3005/3707 split did NOT reproduce from seed 42 under probed GroupShuffleSplit configurations. This manifest therefore reports a clean, leakage-free subject-disjoint evaluation without claiming to settle the historical 0.4236 vs 0.4065 discrepancy.",
+  "splits": {
+    "train": {
+      "windows": 27335,
+      "subjects": [
+        "SA01",
+        "SA02",
+        "SA03",
+        "SA04",
+        "SA06",
+        "SA08",
+        "SA09",
+        "SA10",
+        "SA11",
+        "SA12",
+        "SA13",
+        "SA15",
+        "SA16",
+        "SA17",
+        "SA18",
+        "SA20",
+        "SA22",
+        "SA23",
+        "SE01",
+        "SE02",
+        "SE03",
+        "SE07",
+        "SE09",
+        "SE10",
+        "SE13",
+        "SE15"
+      ]
+    },
+    "val": {
+      "windows": 4379,
+      "fall_windows": 1575,
+      "adl_windows": 2804,
+      "subjects": [
+        "SA19",
+        "SA21",
+        "SE06",
+        "SE12"
+      ]
+    },
+    "test": {
+      "windows": 6712,
+      "fall_windows": 1575,
+      "adl_windows": 5137,
+      "subjects": [
+        "SA05",
+        "SA07",
+        "SA14",
+        "SE04",
+        "SE05",
+        "SE08",
+        "SE11",
+        "SE14"
+      ]
+    }
+  },
+  "validation_thresholds": {
+    "fp32": {
+      "default": 0.5,
+      "youden_val": 0.4659,
+      "safety_val_sens90": 0.4321
+    },
+    "int8": {
+      "default": 0.5,
+      "youden_val": 0.5,
+      "safety_val_sens90": 0.457
+    }
+  },
+  "paired_metrics": {
+    "default_0.50": {
+      "fp32": {
+        "threshold": 0.5,
+        "sensitivity": 0.8317,
+        "specificity": 0.8402,
+        "precision": 0.6147,
+        "f1": 0.707,
+        "auc_roc": 0.9284,
+        "tp": 1310,
+        "fn": 265,
+        "tn": 4316,
+        "fp": 821
+      },
+      "int8": {
+        "threshold": 0.5,
+        "sensitivity": 0.8241,
+        "specificity": 0.8059,
+        "precision": 0.5656,
+        "f1": 0.6708,
+        "auc_roc": 0.9075,
+        "tp": 1298,
+        "fn": 277,
+        "tn": 4140,
+        "fp": 997
+      },
+      "delta_int8_minus_fp32": {
+        "sensitivity": -0.0076,
+        "specificity": -0.0343,
+        "precision": -0.0491,
+        "f1": -0.0362,
+        "auc_roc": -0.0209
+      }
+    },
+    "youden_val": {
+      "fp32": {
+        "threshold": 0.4659,
+        "sensitivity": 0.8552,
+        "specificity": 0.8055,
+        "precision": 0.5742,
+        "f1": 0.6871,
+        "auc_roc": 0.9284,
+        "tp": 1347,
+        "fn": 228,
+        "tn": 4138,
+        "fp": 999
+      },
+      "int8": {
+        "threshold": 0.5,
+        "sensitivity": 0.8241,
+        "specificity": 0.8059,
+        "precision": 0.5656,
+        "f1": 0.6708,
+        "auc_roc": 0.9075,
+        "tp": 1298,
+        "fn": 277,
+        "tn": 4140,
+        "fp": 997
+      },
+      "delta_int8_minus_fp32": {
+        "sensitivity": -0.0311,
+        "specificity": 0.0004,
+        "precision": -0.0086,
+        "f1": -0.0163,
+        "auc_roc": -0.0209
+      }
+    },
+    "safety_val_sens90": {
+      "fp32": {
+        "threshold": 0.4321,
+        "sensitivity": 0.8813,
+        "specificity": 0.7674,
+        "precision": 0.5374,
+        "f1": 0.6676,
+        "auc_roc": 0.9284,
+        "tp": 1388,
+        "fn": 187,
+        "tn": 3942,
+        "fp": 1195
+      },
+      "int8": {
+        "threshold": 0.457,
+        "sensitivity": 0.8679,
+        "specificity": 0.7411,
+        "precision": 0.5069,
+        "f1": 0.64,
+        "auc_roc": 0.9075,
+        "tp": 1367,
+        "fn": 208,
+        "tn": 3807,
+        "fp": 1330
+      },
+      "delta_int8_minus_fp32": {
+        "sensitivity": -0.0134,
+        "specificity": -0.0263,
+        "precision": -0.0305,
+        "f1": -0.0276,
+        "auc_roc": -0.0209
+      }
+    },
+    "archived_config_0.4065": {
+      "fp32": {
+        "threshold": 0.4065,
+        "sensitivity": 0.8984,
+        "specificity": 0.7393,
+        "precision": 0.5138,
+        "f1": 0.6537,
+        "auc_roc": 0.9284,
+        "tp": 1415,
+        "fn": 160,
+        "tn": 3798,
+        "fp": 1339
+      },
+      "int8": {
+        "threshold": 0.4065,
+        "sensitivity": 0.901,
+        "specificity": 0.6831,
+        "precision": 0.4657,
+        "f1": 0.614,
+        "auc_roc": 0.9075,
+        "tp": 1419,
+        "fn": 156,
+        "tn": 3509,
+        "fp": 1628
+      },
+      "delta_int8_minus_fp32": {
+        "sensitivity": 0.0026,
+        "specificity": -0.0562,
+        "precision": -0.0481,
+        "f1": -0.0397,
+        "auc_roc": -0.0209
+      }
+    },
+    "archived_colab_0.4236": {
+      "fp32": {
+        "threshold": 0.4236,
+        "sensitivity": 0.8876,
+        "specificity": 0.7578,
+        "precision": 0.5291,
+        "f1": 0.663,
+        "auc_roc": 0.9284,
+        "tp": 1398,
+        "fn": 177,
+        "tn": 3893,
+        "fp": 1244
+      },
+      "int8": {
+        "threshold": 0.4236,
+        "sensitivity": 0.8679,
+        "specificity": 0.7411,
+        "precision": 0.5069,
+        "f1": 0.64,
+        "auc_roc": 0.9075,
+        "tp": 1367,
+        "fn": 208,
+        "tn": 3807,
+        "fp": 1330
+      },
+      "delta_int8_minus_fp32": {
+        "sensitivity": -0.0197,
+        "specificity": -0.0167,
+        "precision": -0.0222,
+        "f1": -0.023,
+        "auc_roc": -0.0209
+      }
+    }
+  },
+  "subject_clustered_bootstrap_95ci": {
+    "default_0.50": {
+      "fp32_sensitivity": {
+        "ci_low": 0.821,
+        "ci_high": 0.8476,
+        "n_valid_boot": 975
+      },
+      "fp32_specificity": {
+        "ci_low": 0.7577,
+        "ci_high": 0.9134,
+        "n_valid_boot": 975
+      },
+      "fp32_f1": {
+        "ci_low": 0.4642,
+        "ci_high": 0.8185,
+        "n_valid_boot": 975
+      },
+      "fp32_auc_roc": {
+        "ci_low": 0.8984,
+        "ci_high": 0.949,
+        "n_valid_boot": 975
+      },
+      "int8_sensitivity": {
+        "ci_low": 0.7905,
+        "ci_high": 0.8571,
+        "n_valid_boot": 975
+      },
+      "int8_specificity": {
+        "ci_low": 0.7446,
+        "ci_high": 0.86,
+        "n_valid_boot": 975
+      },
+      "int8_f1": {
+        "ci_low": 0.4317,
+        "ci_high": 0.7814,
+        "n_valid_boot": 975
+      },
+      "int8_auc_roc": {
+        "ci_low": 0.8772,
+        "ci_high": 0.9323,
+        "n_valid_boot": 975
+      },
+      "delta_sensitivity": {
+        "ci_low": -0.0305,
+        "ci_high": 0.0095,
+        "n_valid_boot": 975
+      },
+      "delta_specificity": {
+        "ci_low": -0.0641,
+        "ci_high": -0.0077,
+        "n_valid_boot": 975
+      },
+      "delta_f1": {
+        "ci_low": -0.081,
+        "ci_high": -0.0142,
+        "n_valid_boot": 975
+      },
+      "delta_auc_roc": {
+        "ci_low": -0.03,
+        "ci_high": -0.0096,
+        "n_valid_boot": 975
+      }
+    },
+    "safety_val_sens90": {
+      "fp32_sensitivity": {
+        "ci_low": 0.8705,
+        "ci_high": 0.8895,
+        "n_valid_boot": 975
+      },
+      "fp32_specificity": {
+        "ci_low": 0.6826,
+        "ci_high": 0.8459,
+        "n_valid_boot": 975
+      },
+      "fp32_f1": {
+        "ci_low": 0.4106,
+        "ci_high": 0.7942,
+        "n_valid_boot": 975
+      },
+      "fp32_auc_roc": {
+        "ci_low": 0.8984,
+        "ci_high": 0.949,
+        "n_valid_boot": 975
+      },
+      "int8_sensitivity": {
+        "ci_low": 0.8343,
+        "ci_high": 0.9067,
+        "n_valid_boot": 975
+      },
+      "int8_specificity": {
+        "ci_low": 0.6876,
+        "ci_high": 0.7915,
+        "n_valid_boot": 975
+      },
+      "int8_f1": {
+        "ci_low": 0.3899,
+        "ci_high": 0.7584,
+        "n_valid_boot": 975
+      },
+      "int8_auc_roc": {
+        "ci_low": 0.8772,
+        "ci_high": 0.9323,
+        "n_valid_boot": 975
+      },
+      "delta_sensitivity": {
+        "ci_low": -0.0362,
+        "ci_high": 0.0172,
+        "n_valid_boot": 975
+      },
+      "delta_specificity": {
+        "ci_low": -0.0648,
+        "ci_high": 0.0137,
+        "n_valid_boot": 975
+      },
+      "delta_f1": {
+        "ci_low": -0.0645,
+        "ci_high": -0.0004,
+        "n_valid_boot": 975
+      },
+      "delta_auc_roc": {
+        "ci_low": -0.03,
+        "ci_high": -0.0096,
+        "n_valid_boot": 975
+      }
+    }
+  },
+  "per_activity_confusion": {
+    "operating_point": "safety_val_sens90",
+    "fp32_threshold": 0.4321,
+    "int8_threshold": 0.457,
+    "fp32": {
+      "D01": {
+        "type": "ADL",
+        "n": 400,
+        "tn": 324,
+        "fp": 76,
+        "specificity": 0.81
+      },
+      "D02": {
+        "type": "ADL",
+        "n": 400,
+        "tn": 391,
+        "fp": 9,
+        "specificity": 0.9775
+      },
+      "D03": {
+        "type": "ADL",
+        "n": 399,
+        "tn": 384,
+        "fp": 15,
+        "specificity": 0.9624
+      },
+      "D04": {
+        "type": "ADL",
+        "n": 399,
+        "tn": 362,
+        "fp": 37,
+        "specificity": 0.9073
+      },
+      "D05": {
+        "type": "ADL",
+        "n": 480,
+        "tn": 460,
+        "fp": 20,
+        "specificity": 0.9583
+      },
+      "D06": {
+        "type": "ADL",
+        "n": 180,
+        "tn": 132,
+        "fp": 48,
+        "specificity": 0.7333
+      },
+      "D07": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 181,
+        "fp": 59,
+        "specificity": 0.7542
+      },
+      "D08": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 186,
+        "fp": 54,
+        "specificity": 0.775
+      },
+      "D09": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 168,
+        "fp": 72,
+        "specificity": 0.7
+      },
+      "D10": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 168,
+        "fp": 72,
+        "specificity": 0.7
+      },
+      "D11": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 128,
+        "fp": 112,
+        "specificity": 0.5333
+      },
+      "D12": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 144,
+        "fp": 96,
+        "specificity": 0.6
+      },
+      "D13": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 43,
+        "fp": 47,
+        "specificity": 0.4778
+      },
+      "D14": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 85,
+        "fp": 155,
+        "specificity": 0.3542
+      },
+      "D15": {
+        "type": "ADL",
+        "n": 239,
+        "tn": 151,
+        "fp": 88,
+        "specificity": 0.6318
+      },
+      "D16": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 173,
+        "fp": 67,
+        "specificity": 0.7208
+      },
+      "D17": {
+        "type": "ADL",
+        "n": 450,
+        "tn": 306,
+        "fp": 144,
+        "specificity": 0.68
+      },
+      "D18": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 86,
+        "fp": 4,
+        "specificity": 0.9556
+      },
+      "D19": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 70,
+        "fp": 20,
+        "specificity": 0.7778
+      },
+      "F01": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 92,
+        "fn": 13,
+        "sensitivity": 0.8762
+      },
+      "F02": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 99,
+        "fn": 6,
+        "sensitivity": 0.9429
+      },
+      "F03": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 103,
+        "fn": 2,
+        "sensitivity": 0.981
+      },
+      "F04": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 97,
+        "fn": 8,
+        "sensitivity": 0.9238
+      },
+      "F05": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 95,
+        "fn": 10,
+        "sensitivity": 0.9048
+      },
+      "F06": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 95,
+        "fn": 10,
+        "sensitivity": 0.9048
+      },
+      "F07": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 90,
+        "fn": 15,
+        "sensitivity": 0.8571
+      },
+      "F08": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 94,
+        "fn": 11,
+        "sensitivity": 0.8952
+      },
+      "F09": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 95,
+        "fn": 10,
+        "sensitivity": 0.9048
+      },
+      "F10": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 92,
+        "fn": 13,
+        "sensitivity": 0.8762
+      },
+      "F11": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 83,
+        "fn": 22,
+        "sensitivity": 0.7905
+      },
+      "F12": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 92,
+        "fn": 13,
+        "sensitivity": 0.8762
+      },
+      "F13": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 93,
+        "fn": 12,
+        "sensitivity": 0.8857
+      },
+      "F14": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 96,
+        "fn": 9,
+        "sensitivity": 0.9143
+      },
+      "F15": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 72,
+        "fn": 33,
+        "sensitivity": 0.6857
+      }
+    },
+    "int8": {
+      "D01": {
+        "type": "ADL",
+        "n": 400,
+        "tn": 348,
+        "fp": 52,
+        "specificity": 0.87
+      },
+      "D02": {
+        "type": "ADL",
+        "n": 400,
+        "tn": 394,
+        "fp": 6,
+        "specificity": 0.985
+      },
+      "D03": {
+        "type": "ADL",
+        "n": 399,
+        "tn": 385,
+        "fp": 14,
+        "specificity": 0.9649
+      },
+      "D04": {
+        "type": "ADL",
+        "n": 399,
+        "tn": 369,
+        "fp": 30,
+        "specificity": 0.9248
+      },
+      "D05": {
+        "type": "ADL",
+        "n": 480,
+        "tn": 460,
+        "fp": 20,
+        "specificity": 0.9583
+      },
+      "D06": {
+        "type": "ADL",
+        "n": 180,
+        "tn": 126,
+        "fp": 54,
+        "specificity": 0.7
+      },
+      "D07": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 165,
+        "fp": 75,
+        "specificity": 0.6875
+      },
+      "D08": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 157,
+        "fp": 83,
+        "specificity": 0.6542
+      },
+      "D09": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 170,
+        "fp": 70,
+        "specificity": 0.7083
+      },
+      "D10": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 161,
+        "fp": 79,
+        "specificity": 0.6708
+      },
+      "D11": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 105,
+        "fp": 135,
+        "specificity": 0.4375
+      },
+      "D12": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 134,
+        "fp": 106,
+        "specificity": 0.5583
+      },
+      "D13": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 36,
+        "fp": 54,
+        "specificity": 0.4
+      },
+      "D14": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 88,
+        "fp": 152,
+        "specificity": 0.3667
+      },
+      "D15": {
+        "type": "ADL",
+        "n": 239,
+        "tn": 145,
+        "fp": 94,
+        "specificity": 0.6067
+      },
+      "D16": {
+        "type": "ADL",
+        "n": 240,
+        "tn": 153,
+        "fp": 87,
+        "specificity": 0.6375
+      },
+      "D17": {
+        "type": "ADL",
+        "n": 450,
+        "tn": 258,
+        "fp": 192,
+        "specificity": 0.5733
+      },
+      "D18": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 86,
+        "fp": 4,
+        "specificity": 0.9556
+      },
+      "D19": {
+        "type": "ADL",
+        "n": 90,
+        "tn": 67,
+        "fp": 23,
+        "specificity": 0.7444
+      },
+      "F01": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 89,
+        "fn": 16,
+        "sensitivity": 0.8476
+      },
+      "F02": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 96,
+        "fn": 9,
+        "sensitivity": 0.9143
+      },
+      "F03": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 102,
+        "fn": 3,
+        "sensitivity": 0.9714
+      },
+      "F04": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 94,
+        "fn": 11,
+        "sensitivity": 0.8952
+      },
+      "F05": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 96,
+        "fn": 9,
+        "sensitivity": 0.9143
+      },
+      "F06": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 85,
+        "fn": 20,
+        "sensitivity": 0.8095
+      },
+      "F07": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 88,
+        "fn": 17,
+        "sensitivity": 0.8381
+      },
+      "F08": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 99,
+        "fn": 6,
+        "sensitivity": 0.9429
+      },
+      "F09": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 89,
+        "fn": 16,
+        "sensitivity": 0.8476
+      },
+      "F10": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 90,
+        "fn": 15,
+        "sensitivity": 0.8571
+      },
+      "F11": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 82,
+        "fn": 23,
+        "sensitivity": 0.781
+      },
+      "F12": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 88,
+        "fn": 17,
+        "sensitivity": 0.8381
+      },
+      "F13": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 91,
+        "fn": 14,
+        "sensitivity": 0.8667
+      },
+      "F14": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 97,
+        "fn": 8,
+        "sensitivity": 0.9238
+      },
+      "F15": {
+        "type": "FALL",
+        "n": 105,
+        "tp": 81,
+        "fn": 24,
+        "sensitivity": 0.7714
+      }
+    }
+  }
+}

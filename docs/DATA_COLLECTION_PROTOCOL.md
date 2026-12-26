@@ -11,7 +11,7 @@
 ## 1. Objective & Scope
 
 This protocol specifies the standardized procedure for recording human-subject kinematic data (3-axis linear acceleration and 3-axis angular velocity at 200 Hz) using the SPARK wearable device. The resulting dataset will serve to:
-1. Validate and calibrate the **Layer 1 Pre-Impact Fall Gate** ($|a| > 2.5g, \Delta t < 300\text{ ms}$).
+1. Validate and calibrate the **Layer 1 Pre-Impact Fall Gate** ($|a| \ge 2.5g$ single-sample exceedance; obsolete sustained $>300\text{ ms}$ hold removed in #48).
 2. Fine-tune the **Layer 2 Quantized 1D CNN Classifier** on wrist-worn kinematics specific to the Nepali participant cohort.
 3. Benchmark the gateway's **SHAP Explainability Subsystem** on real human fall trajectories.
 

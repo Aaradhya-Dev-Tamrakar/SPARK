@@ -1,76 +1,193 @@
 {
+  "evidence_tier": "locally checked (offline waist SisFall Input x Gradient saliency; not exact SHAP or wrist wearable)",
+  "model_path": "f:\\Aaradhya-Dev-Tamrakar\\SPARK\\data\\processed_sisfall\\model\\spark_cnn_upgraded.keras",
+  "threshold": 0.5,
   "total_test_windows": 6712,
   "evaluated_fall_windows": 300,
-  "accelerometer_share_pct": 57.821738719940186,
-  "gyroscope_share_pct": 41.835662722587585,
+  "accelerometer_share_pct": 57.75,
+  "gyroscope_share_pct": 41.24,
   "channel_metrics": {
     "a_x": {
-      "mean": 0.18165723979473114,
-      "std": 0.1846218705177307
+      "mean": 0.20267896354198456,
+      "std": 0.19295547902584076
     },
     "a_y": {
-      "mean": 0.1860891878604889,
-      "std": 0.15251030027866364
+      "mean": 0.1336570829153061,
+      "std": 0.11674784123897552
     },
     "a_z": {
-      "mean": 0.21047097444534302,
-      "std": 0.19057051837444305
+      "mean": 0.2411152720451355,
+      "std": 0.20630373060703278
     },
     "w_x": {
-      "mean": 0.17447857558727264,
-      "std": 0.11096379905939102
+      "mean": 0.199395552277565,
+      "std": 0.14019151031970978
     },
     "w_y": {
-      "mean": 0.14799179136753082,
-      "std": 0.11477066576480865
+      "mean": 0.1323436051607132,
+      "std": 0.10602200776338577
     },
     "w_z": {
-      "mean": 0.09588625282049179,
-      "std": 0.10180942714214325
+      "mean": 0.08067012578248978,
+      "std": 0.09522584825754166
     }
   },
   "temporal_phase_metrics": {
-    "pre_impact_pct": 38.53273391723633,
-    "impact_shock_pct": 31.037866592407227,
-    "post_impact_pct": 30.08681297302246
+    "pre_impact_pct": 39.62696075439453,
+    "impact_shock_pct": 30.786216735839844,
+    "post_impact_pct": 28.572877883911133
+  },
+  "peak_aligned_temporal_metrics": {
+    "n_windows": 300,
+    "pre_impact_pct": 30.19,
+    "impact_core_pct": 44.45,
+    "post_impact_pct": 24.36,
+    "phase_bounds_s": {
+      "pre_impact": [
+        -1.0,
+        -0.2
+      ],
+      "impact_core": [
+        -0.2,
+        0.4
+      ],
+      "post_impact": [
+        0.4,
+        1.0
+      ]
+    }
+  },
+  "confusion_strata": {
+    "TP": {
+      "count_total": 1310,
+      "count_evaluated": 300,
+      "mean_p_fall": 0.818,
+      "accelerometer_share_pct": 59.23,
+      "gyroscope_share_pct": 39.43,
+      "channel_mean": {
+        "a_x": 0.2264,
+        "a_y": 0.1183,
+        "a_z": 0.2475,
+        "w_x": 0.1774,
+        "w_y": 0.1361,
+        "w_z": 0.0809
+      },
+      "peak_aligned_impact_core_pct": 44.28,
+      "peak_aligned_pre_impact_pct": 30.43,
+      "peak_aligned_post_impact_pct": 23.96
+    },
+    "FP": {
+      "count_total": 821,
+      "count_evaluated": 300,
+      "mean_p_fall": 0.5805,
+      "accelerometer_share_pct": 48.28,
+      "gyroscope_share_pct": 39.05,
+      "channel_mean": {
+        "a_x": 0.0863,
+        "a_y": 0.2503,
+        "a_z": 0.1463,
+        "w_x": 0.2342,
+        "w_y": 0.1062,
+        "w_z": 0.0502
+      },
+      "peak_aligned_impact_core_pct": 34.25,
+      "peak_aligned_pre_impact_pct": 31.17,
+      "peak_aligned_post_impact_pct": 21.92
+    },
+    "FN": {
+      "count_total": 265,
+      "count_evaluated": 265,
+      "mean_p_fall": 0.3726,
+      "accelerometer_share_pct": 51.06,
+      "gyroscope_share_pct": 48.94,
+      "channel_mean": {
+        "a_x": 0.0552,
+        "a_y": 0.3412,
+        "a_z": 0.1142,
+        "w_x": 0.2372,
+        "w_y": 0.1598,
+        "w_z": 0.0925
+      },
+      "peak_aligned_impact_core_pct": 39.65,
+      "peak_aligned_pre_impact_pct": 38.04,
+      "peak_aligned_post_impact_pct": 22.31
+    },
+    "TN": {
+      "count_total": 4316,
+      "count_evaluated": 300,
+      "mean_p_fall": 0.1843,
+      "accelerometer_share_pct": 38.91,
+      "gyroscope_share_pct": 61.09,
+      "channel_mean": {
+        "a_x": 0.0446,
+        "a_y": 0.2462,
+        "a_z": 0.0982,
+        "w_x": 0.3035,
+        "w_y": 0.1889,
+        "w_z": 0.1184
+      },
+      "peak_aligned_impact_core_pct": 41.76,
+      "peak_aligned_pre_impact_pct": 33.88,
+      "peak_aligned_post_impact_pct": 24.37
+    }
+  },
+  "occlusion_faithfulness": {
+    "n_windows": 300,
+    "baseline_mean_p_fall": 0.7953,
+    "per_channel_occlusion_delta_p": {
+      "a_x": 0.1364,
+      "a_y": -0.017,
+      "a_z": 0.0746,
+      "w_x": 0.0293,
+      "w_y": 0.064,
+      "w_z": 0.0238
+    },
+    "top2_salient_channels_delta_p": 0.1062,
+    "bottom2_salient_channels_delta_p": 0.0346,
+    "channel_faithfulness_gap": 0.0716,
+    "temporal_occluded_fraction": 0.2,
+    "top_salient_temporal_delta_p": 0.1495,
+    "bottom_salient_temporal_delta_p": 0.0673,
+    "temporal_faithfulness_gap": 0.0823
   },
   "adl_comparisons": {
     "D08": {
-      "a_x": 0.012938243336975574,
-      "a_y": 0.4335695207118988,
-      "a_z": 0.06645220518112183,
-      "w_x": 0.3799385130405426,
-      "w_y": 0.05960958078503609,
-      "w_z": 0.047491930425167084
+      "a_x": 0.015745097771286964,
+      "a_y": 0.4207952916622162,
+      "a_z": 0.07511910051107407,
+      "w_x": 0.35589638352394104,
+      "w_y": 0.0963071882724762,
+      "w_z": 0.03613699972629547
     },
-    "D13": {
-      "a_x": 0.10426806658506393,
-      "a_y": 0.23400159180164337,
-      "a_z": 0.152492493391037,
-      "w_x": 0.18679769337177277,
-      "w_y": 0.10913646221160889,
-      "w_z": 0.1466369926929474
+    "D11": {
+      "a_x": 0.016995355486869812,
+      "a_y": 0.198944553732872,
+      "a_z": 0.11456514149904251,
+      "w_x": 0.17234085500240326,
+      "w_y": 0.05125107616186142,
+      "w_z": 0.02590302936732769
     },
-    "D15": {
-      "a_x": 0.06514982879161835,
-      "a_y": 0.362335741519928,
-      "a_z": 0.08879788964986801,
-      "w_x": 0.33918094635009766,
-      "w_y": 0.07477951794862747,
-      "w_z": 0.06975609809160233
+    "D18": {
+      "a_x": 0.05712255463004112,
+      "a_y": 0.22400258481502533,
+      "a_z": 0.07167753577232361,
+      "w_x": 0.2879815101623535,
+      "w_y": 0.2011970728635788,
+      "w_z": 0.15801876783370972
     },
-    "D17": {
-      "a_x": 0.08063512295484543,
-      "a_y": 0.35858622193336487,
-      "a_z": 0.10573240369558334,
-      "w_x": 0.24037796258926392,
-      "w_y": 0.11778800934553146,
-      "w_z": 0.0968802273273468
+    "D19": {
+      "a_x": 0.03421066701412201,
+      "a_y": 0.37392422556877136,
+      "a_z": 0.11344759911298752,
+      "w_x": 0.3215191662311554,
+      "w_y": 0.10458636283874512,
+      "w_z": 0.05231205001473427
     }
   },
   "exported_figures": [
     "fig_shap_channel_attribution.pdf",
     "fig_shap_temporal_saliency.pdf",
-    "fig_shap_fall_vs_adl_contrast.pdf"
+    "fig_shap_fall_vs_adl_contrast.pdf",
+    "fig_shap_faithfulness_ablation.pdf"
   ]
 }
