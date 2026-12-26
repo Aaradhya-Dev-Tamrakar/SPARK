@@ -1,0 +1,962 @@
+{
+  "evidence_tier": "locally checked (offline waist SisFall cascade replay; not wrist wearable or clinical)",
+  "domain_caveat": "Waist-mounted SisFall benchmark replay. Wrist placement kinetics, on-device I2C noise, and real-world elderly ADL distributions are not measured here.",
+  "tflite_model": "f:\\Aaradhya-Dev-Tamrakar\\SPARK\\data\\processed_sisfall\\model\\spark_cnn_int8_upgraded.tflite",
+  "merge_window_s": 2.0,
+  "held_out_subjects": [
+    "SA05",
+    "SA07",
+    "SA14",
+    "SE04",
+    "SE05",
+    "SE08",
+    "SE11",
+    "SE14"
+  ],
+  "trial_counts": {
+    "total": 757,
+    "fall": 225,
+    "adl": 532
+  },
+  "layer1_gate": {
+    "threshold_g": 2.5,
+    "fall_trials_passed": 220,
+    "fall_trials_total": 225,
+    "fall_trial_pass_rate": 0.9778,
+    "adl_trials_rejected": 396,
+    "adl_trials_total": 532,
+    "adl_trial_rejection_rate": 0.7444
+  },
+  "duty_cycle_savings": {
+    "stride_samples_100hz": 50,
+    "stride_s": 0.5,
+    "total_windows_all": 25215,
+    "triggered_windows_all": 4993,
+    "layer2_skip_rate_all": 0.802,
+    "total_windows_adl": 19143,
+    "triggered_windows_adl": 3966,
+    "layer2_skip_rate_adl": 0.7928
+  },
+  "operating_points": {
+    "default_0.50": {
+      "threshold": 0.5,
+      "event_sensitivity_incl_gate_misses": 0.9689,
+      "detected_fall_trials": 218,
+      "total_fall_trials": 225,
+      "gate_misses": 5,
+      "layer2_misses": 2,
+      "adl_false_alarm_events_merged": 82,
+      "adl_trials_with_false_alarm": 25,
+      "total_adl_trials": 532,
+      "non_fall_hours": 2.8809,
+      "far_per_non_fall_hour": 28.46,
+      "peak_relative_timing_s": {
+        "n_detected_falls": 218,
+        "median_s": 0.23,
+        "mean_s": 0.122,
+        "q25_s": 0.063,
+        "q75_s": 0.37,
+        "min_s": -3.92,
+        "max_s": 1.84
+      },
+      "per_fall_detection": {
+        "F01": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F02": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F03": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F04": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F05": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F06": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F07": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F08": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F09": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F10": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F11": {
+          "total": 15,
+          "detected": 13,
+          "gate_miss": 1,
+          "layer2_miss": 1
+        },
+        "F12": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F13": {
+          "total": 15,
+          "detected": 10,
+          "gate_miss": 4,
+          "layer2_miss": 1
+        },
+        "F14": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F15": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        }
+      },
+      "per_adl_false_alarms": {
+        "D01": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D02": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D03": {
+          "trials": 8,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 17,
+          "duration_s": 799.95
+        },
+        "D04": {
+          "trials": 8,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 39,
+          "duration_s": 799.98
+        },
+        "D05": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 1000.0
+        },
+        "D06": {
+          "trials": 15,
+          "trials_with_fa": 6,
+          "merged_false_alarms": 12,
+          "duration_s": 375.0
+        },
+        "D07": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D08": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D09": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D10": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D11": {
+          "trials": 40,
+          "trials_with_fa": 5,
+          "merged_false_alarms": 5,
+          "duration_s": 480.0
+        },
+        "D12": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D13": {
+          "trials": 15,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 180.0
+        },
+        "D14": {
+          "trials": 40,
+          "trials_with_fa": 1,
+          "merged_false_alarms": 1,
+          "duration_s": 480.0
+        },
+        "D15": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 479.97
+        },
+        "D16": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D17": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 936.26
+        },
+        "D18": {
+          "trials": 15,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 2,
+          "duration_s": 180.0
+        },
+        "D19": {
+          "trials": 15,
+          "trials_with_fa": 6,
+          "merged_false_alarms": 6,
+          "duration_s": 180.0
+        }
+      }
+    },
+    "archived_config_0.4065": {
+      "threshold": 0.4065,
+      "event_sensitivity_incl_gate_misses": 0.9733,
+      "detected_fall_trials": 219,
+      "total_fall_trials": 225,
+      "gate_misses": 5,
+      "layer2_misses": 1,
+      "adl_false_alarm_events_merged": 108,
+      "adl_trials_with_false_alarm": 36,
+      "total_adl_trials": 532,
+      "non_fall_hours": 2.8809,
+      "far_per_non_fall_hour": 37.49,
+      "peak_relative_timing_s": {
+        "n_detected_falls": 219,
+        "median_s": 0.21,
+        "mean_s": 0.057,
+        "q25_s": 0.05,
+        "q75_s": 0.36,
+        "min_s": -3.92,
+        "max_s": 1.81
+      },
+      "per_fall_detection": {
+        "F01": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F02": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F03": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F04": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F05": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F06": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F07": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F08": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F09": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F10": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F11": {
+          "total": 15,
+          "detected": 13,
+          "gate_miss": 1,
+          "layer2_miss": 1
+        },
+        "F12": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F13": {
+          "total": 15,
+          "detected": 11,
+          "gate_miss": 4,
+          "layer2_miss": 0
+        },
+        "F14": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F15": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        }
+      },
+      "per_adl_false_alarms": {
+        "D01": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D02": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D03": {
+          "trials": 8,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 24,
+          "duration_s": 799.95
+        },
+        "D04": {
+          "trials": 8,
+          "trials_with_fa": 4,
+          "merged_false_alarms": 48,
+          "duration_s": 799.98
+        },
+        "D05": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 1000.0
+        },
+        "D06": {
+          "trials": 15,
+          "trials_with_fa": 7,
+          "merged_false_alarms": 13,
+          "duration_s": 375.0
+        },
+        "D07": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D08": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D09": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D10": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D11": {
+          "trials": 40,
+          "trials_with_fa": 7,
+          "merged_false_alarms": 7,
+          "duration_s": 480.0
+        },
+        "D12": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D13": {
+          "trials": 15,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 180.0
+        },
+        "D14": {
+          "trials": 40,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 3,
+          "duration_s": 480.0
+        },
+        "D15": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 479.97
+        },
+        "D16": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D17": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 936.26
+        },
+        "D18": {
+          "trials": 15,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 2,
+          "duration_s": 180.0
+        },
+        "D19": {
+          "trials": 15,
+          "trials_with_fa": 10,
+          "merged_false_alarms": 11,
+          "duration_s": 180.0
+        }
+      }
+    },
+    "youden_val_int8": {
+      "threshold": 0.5,
+      "event_sensitivity_incl_gate_misses": 0.9689,
+      "detected_fall_trials": 218,
+      "total_fall_trials": 225,
+      "gate_misses": 5,
+      "layer2_misses": 2,
+      "adl_false_alarm_events_merged": 82,
+      "adl_trials_with_false_alarm": 25,
+      "total_adl_trials": 532,
+      "non_fall_hours": 2.8809,
+      "far_per_non_fall_hour": 28.46,
+      "peak_relative_timing_s": {
+        "n_detected_falls": 218,
+        "median_s": 0.23,
+        "mean_s": 0.122,
+        "q25_s": 0.063,
+        "q75_s": 0.37,
+        "min_s": -3.92,
+        "max_s": 1.84
+      },
+      "per_fall_detection": {
+        "F01": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F02": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F03": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F04": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F05": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F06": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F07": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F08": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F09": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F10": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F11": {
+          "total": 15,
+          "detected": 13,
+          "gate_miss": 1,
+          "layer2_miss": 1
+        },
+        "F12": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F13": {
+          "total": 15,
+          "detected": 10,
+          "gate_miss": 4,
+          "layer2_miss": 1
+        },
+        "F14": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F15": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        }
+      },
+      "per_adl_false_alarms": {
+        "D01": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D02": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D03": {
+          "trials": 8,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 17,
+          "duration_s": 799.95
+        },
+        "D04": {
+          "trials": 8,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 39,
+          "duration_s": 799.98
+        },
+        "D05": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 1000.0
+        },
+        "D06": {
+          "trials": 15,
+          "trials_with_fa": 6,
+          "merged_false_alarms": 12,
+          "duration_s": 375.0
+        },
+        "D07": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D08": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D09": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D10": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D11": {
+          "trials": 40,
+          "trials_with_fa": 5,
+          "merged_false_alarms": 5,
+          "duration_s": 480.0
+        },
+        "D12": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D13": {
+          "trials": 15,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 180.0
+        },
+        "D14": {
+          "trials": 40,
+          "trials_with_fa": 1,
+          "merged_false_alarms": 1,
+          "duration_s": 480.0
+        },
+        "D15": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 479.97
+        },
+        "D16": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D17": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 936.26
+        },
+        "D18": {
+          "trials": 15,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 2,
+          "duration_s": 180.0
+        },
+        "D19": {
+          "trials": 15,
+          "trials_with_fa": 6,
+          "merged_false_alarms": 6,
+          "duration_s": 180.0
+        }
+      }
+    },
+    "safety_val_sens90_int8": {
+      "threshold": 0.457,
+      "event_sensitivity_incl_gate_misses": 0.9733,
+      "detected_fall_trials": 219,
+      "total_fall_trials": 225,
+      "gate_misses": 5,
+      "layer2_misses": 1,
+      "adl_false_alarm_events_merged": 93,
+      "adl_trials_with_false_alarm": 31,
+      "total_adl_trials": 532,
+      "non_fall_hours": 2.8809,
+      "far_per_non_fall_hour": 32.28,
+      "peak_relative_timing_s": {
+        "n_detected_falls": 219,
+        "median_s": 0.22,
+        "mean_s": 0.073,
+        "q25_s": 0.05,
+        "q75_s": 0.37,
+        "min_s": -3.92,
+        "max_s": 1.84
+      },
+      "per_fall_detection": {
+        "F01": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F02": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F03": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F04": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F05": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F06": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F07": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F08": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F09": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F10": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F11": {
+          "total": 15,
+          "detected": 13,
+          "gate_miss": 1,
+          "layer2_miss": 1
+        },
+        "F12": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F13": {
+          "total": 15,
+          "detected": 11,
+          "gate_miss": 4,
+          "layer2_miss": 0
+        },
+        "F14": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        },
+        "F15": {
+          "total": 15,
+          "detected": 15,
+          "gate_miss": 0,
+          "layer2_miss": 0
+        }
+      },
+      "per_adl_false_alarms": {
+        "D01": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D02": {
+          "trials": 8,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 800.0
+        },
+        "D03": {
+          "trials": 8,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 19,
+          "duration_s": 799.95
+        },
+        "D04": {
+          "trials": 8,
+          "trials_with_fa": 3,
+          "merged_false_alarms": 43,
+          "duration_s": 799.98
+        },
+        "D05": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 1000.0
+        },
+        "D06": {
+          "trials": 15,
+          "trials_with_fa": 7,
+          "merged_false_alarms": 13,
+          "duration_s": 375.0
+        },
+        "D07": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D08": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D09": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D10": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D11": {
+          "trials": 40,
+          "trials_with_fa": 6,
+          "merged_false_alarms": 6,
+          "duration_s": 480.0
+        },
+        "D12": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D13": {
+          "trials": 15,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 180.0
+        },
+        "D14": {
+          "trials": 40,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 2,
+          "duration_s": 480.0
+        },
+        "D15": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 479.97
+        },
+        "D16": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 480.0
+        },
+        "D17": {
+          "trials": 40,
+          "trials_with_fa": 0,
+          "merged_false_alarms": 0,
+          "duration_s": 936.26
+        },
+        "D18": {
+          "trials": 15,
+          "trials_with_fa": 2,
+          "merged_false_alarms": 2,
+          "duration_s": 180.0
+        },
+        "D19": {
+          "trials": 15,
+          "trials_with_fa": 8,
+          "merged_false_alarms": 8,
+          "duration_s": 180.0
+        }
+      }
+    }
+  }
+}
