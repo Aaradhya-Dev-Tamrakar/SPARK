@@ -1,0 +1,332 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SPARK Gateway API",
+    "version": "1.0.0",
+    "summary": "Local REST, SSE, and clinical report API for the SPARK Layer 2 Gateway.",
+    "description": "Machine-readable contract for Layer 3 web/mobile clients and SIL emulators integrating with gateway/server.py (Python stdlib ThreadingHTTPServer). Wire payloads follow docs/WIRE_FORMAT_v1.md."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Default local loopback gateway"
+    },
+    {
+      "url": "http://{host}:{port}",
+      "description": "Configurable LAN gateway",
+      "variables": {
+        "host": { "default": "0.0.0.0" },
+        "port": { "default": "8000" }
+      }
+    }
+  ],
+  "x-spark-metadata": {
+    "evidence_status": "locally checked",
+    "server_runtime": "stdlib http.server.ThreadingHTTPServer",
+    "wire_format_doc": "docs/WIRE_FORMAT_v1.md",
+    "cors": {
+      "cli_flag": "--cors-origins",
+      "default": "*",
+      "allowed_methods": ["GET", "POST", "OPTIONS"],
+      "allowed_headers": ["Content-Type", "Accept", "Last-Event-ID"],
+      "notes": "Pass comma-separated origins for restricted LAN allowlists (e.g. http://localhost:3000,http://192.168.1.10:5173)."
+    },
+    "demo_replay": {
+      "cli_flag": "--enable-demo-replay",
+      "default_enabled": false,
+      "max_body_bytes": 65536
+    }
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Embedded responsive HTML dashboard",
+        "responses": {
+          "200": {
+            "description": "Dashboard HTML page",
+            "content": { "text/html": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Gateway health and capability check",
+        "responses": {
+          "200": {
+            "description": "Healthy gateway status",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schema": {
+      "get": {
+        "summary": "Machine-readable Gateway API v1 contract",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 contract document (docs/GATEWAY_API_v1.json)",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "List recent confirmed fall event summaries",
+        "responses": {
+          "200": {
+            "description": "Array of recent fall incident summaries (newest first, up to 50)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/EventSummary" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events/{event_id}": {
+      "get": {
+        "summary": "Retrieve full fall event record including SHAP attribution",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full stored event record",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EventRecord" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid event identifier",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "404": {
+            "description": "Event not found",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/reports/{event_id}": {
+      "get": {
+        "summary": "Download clinical PDF incident dossier",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF incident report",
+            "content": { "application/pdf": { "schema": { "type": "string", "format": "binary" } } }
+          },
+          "400": {
+            "description": "Invalid event identifier",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "404": {
+            "description": "Report PDF not found",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/reports/{event_id}.html": {
+      "get": {
+        "summary": "View standalone HTML clinical incident dossier",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Standalone HTML incident report",
+            "content": { "text/html": { "schema": { "type": "string" } } }
+          },
+          "400": {
+            "description": "Invalid event identifier",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "404": {
+            "description": "Report HTML not found",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/stream": {
+      "get": {
+        "summary": "Server-Sent Events (SSE) live incident push stream",
+        "parameters": [
+          {
+            "name": "max_events",
+            "in": "query",
+            "required": false,
+            "description": "Optional limit on number of incident events to emit before closing the stream.",
+            "schema": { "type": "integer", "minimum": 0 }
+          },
+          {
+            "name": "once",
+            "in": "query",
+            "required": false,
+            "description": "When set to 1/true, close after emitting the initial connected event.",
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SSE stream emitting `connected` and `incident` events plus periodic `: keepalive` comments.",
+            "content": { "text/event-stream": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/api/replay": {
+      "post": {
+        "summary": "Ingest a Wire Format v1 fall event payload (gated by --enable-demo-replay)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WireFormatV1Payload" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Event validated, archived, dossiers generated, and pushed to SSE subscribers.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReplayIngestResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON, invalid UTF-8, or missing Wire Format v1 fields.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "403": {
+            "description": "Demo replay endpoint is disabled (start server with --enable-demo-replay).",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "413": {
+            "description": "Request body exceeds 65536 bytes.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PeakFeatures": {
+        "type": "object",
+        "required": ["a_x", "a_y", "a_z", "w_x", "w_y", "w_z"],
+        "properties": {
+          "a_x": { "type": "number", "description": "Peak acceleration X axis (g)" },
+          "a_y": { "type": "number", "description": "Peak acceleration Y axis (g)" },
+          "a_z": { "type": "number", "description": "Peak acceleration Z axis (g)" },
+          "w_x": { "type": "number", "description": "Peak angular velocity X axis (dps)" },
+          "w_y": { "type": "number", "description": "Peak angular velocity Y axis (dps)" },
+          "w_z": { "type": "number", "description": "Peak angular velocity Z axis (dps)" }
+        }
+      },
+      "WireFormatV1Payload": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "device_id",
+          "firmware_version",
+          "timestamp_ms",
+          "confidence",
+          "peak_features"
+        ],
+        "properties": {
+          "event_id": { "type": "string" },
+          "device_id": { "type": "string" },
+          "firmware_version": { "type": "string" },
+          "timestamp_ms": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "peak_features": { "$ref": "#/components/schemas/PeakFeatures" }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": ["status", "service", "version"],
+        "properties": {
+          "status": { "type": "string", "const": "healthy" },
+          "service": { "type": "string", "const": "spark-gateway-api" },
+          "version": { "type": "string" },
+          "demo_replay_enabled": { "type": "boolean" },
+          "sse_subscribers": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "EventSummary": {
+        "type": "object",
+        "required": ["event_id", "device_id", "timestamp_ms", "confidence"],
+        "properties": {
+          "event_id": { "type": "string" },
+          "device_id": { "type": "string" },
+          "timestamp_ms": { "type": "integer" },
+          "confidence": { "type": "number" },
+          "shap_top_feature": { "type": ["string", "null"] },
+          "report_path": { "type": ["string", "null"] }
+        }
+      },
+      "EventRecord": {
+        "type": "object",
+        "required": ["event_id", "payload"],
+        "properties": {
+          "event_id": { "type": "string" },
+          "payload": { "$ref": "#/components/schemas/WireFormatV1Payload" },
+          "shap": { "type": ["object", "null"] },
+          "report_path": { "type": ["string", "null"] }
+        }
+      },
+      "ReplayIngestResponse": {
+        "type": "object",
+        "required": ["status", "event_id", "device_id", "confidence", "pdf_url", "html_url"],
+        "properties": {
+          "status": { "type": "string", "const": "ingested" },
+          "event_id": { "type": "string" },
+          "device_id": { "type": "string" },
+          "confidence": { "type": "number" },
+          "shap_top_feature": { "type": ["string", "null"] },
+          "pdf_url": { "type": "string" },
+          "html_url": { "type": "string" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}
