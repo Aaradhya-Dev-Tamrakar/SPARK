@@ -12,6 +12,21 @@
 - [ ] Documentation / LaTeX update
 - [ ] Refactoring / Chore
 
+## Evidence Status (per `AGENTS.md`)
+- [ ] `proposed` (idea or render)
+- [ ] `specified` (documented design / contract)
+- [ ] `implemented` (inspectable implementation)
+- [ ] `locally checked` (named software check / host test / simulation)
+- [ ] `benchmark observation` (dataset, split, model, and run identity linked)
+- [ ] `physically measured` (identified hardware and procedure linked)
+
+## Contract Impact
+- [ ] No contract changes
+- [ ] `docs/WIRE_FORMAT_v1.md` (synchronized `firmware/` and `gateway/` updates)
+- [ ] `docs/SENSOR_SCALING_CONTRACT.md`
+- [ ] `docs/GATEWAY_API_v1.json`
+- [ ] ADR added/updated under `docs/adr/`
+
 ## Verification & Testing
 <!--- Please describe how you tested your changes -->
 - [ ] Python unit tests (`uv run pytest`)
