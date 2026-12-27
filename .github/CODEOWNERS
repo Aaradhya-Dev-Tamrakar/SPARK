@@ -1,0 +1,23 @@
+# SPARK Code Ownership
+# Maps repository tracks to GitHub handles for review routing.
+# Update commented entries once collaborator GitHub handles are confirmed.
+
+# Default owner
+* @AaradhyaDT
+
+# Firmware / Embedded (module owner: Rupesh Kadel — add @handle when confirmed)
+/firmware/ @AaradhyaDT
+
+# Training & ML pipeline
+/training/ @AaradhyaDT
+
+# Gateway & explainability (co-owner: Sonia Thapa — add @handle when confirmed)
+/gateway/ @AaradhyaDT
+
+# Hardware, CAD & enclosure assets
+/bracer_design/ @AaradhyaDT
+/dev_logs/design-assets/ @AaradhyaDT
+
+# Contracts, thesis & governance
+/docs/ @AaradhyaDT
+/.github/ @AaradhyaDT
